@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   LocalFlow design tokens
+   The palette is deliberately warm and low-chroma: a paper workspace with an
+   ink primary and a single pine accent. Nothing glows, nothing is purple.
+   --------------------------------------------------------------------------- */
+
+@theme {
+  --font-sans:
+    'Inter var', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+
+  --color-paper: #f7f5f0;
+  --color-paper-raised: #fffefb;
+  --color-paper-sunken: #efece5;
+  --color-ink: #191b1a;
+  --color-ink-soft: #454845;
+  --color-ink-muted: #71746f;
+  --color-line: #e0dcd2;
+  --color-line-strong: #c9c4b7;
+  --color-pine: #1d5c4a;
+  --color-pine-strong: #144436;
+  --color-pine-soft: #e3efe9;
+  --color-clay: #a4512a;
+  --color-clay-soft: #f6e7dd;
+  --color-amber: #8a6100;
+  --color-amber-soft: #f7eed8;
+  --color-danger: #a52a2a;
+  --color-danger-soft: #f8e4e1;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow-flat: 0 1px 0 0 rgb(25 27 26 / 0.04);
+  --shadow-card: 0 1px 2px rgb(25 27 26 / 0.05), 0 8px 24px -16px rgb(25 27 26 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(25 27 26 / 0.06), 0 18px 40px -24px rgb(25 27 26 / 0.32);
+
+  --text-2xs: 0.6875rem;
+  --spacing-sidebar: 15.5rem;
+}
+
+/* Dark theme swaps the same token names, so every component follows. */
+html[data-theme='dark'] {
+  --color-paper: #101211;
+  --color-paper-raised: #171a18;
+  --color-paper-sunken: #0b0d0c;
+  --color-ink: #e9e7e0;
+  --color-ink-soft: #c4c3bb;
+  --color-ink-muted: #8e918b;
+  --color-line: #272b28;
+  --color-line-strong: #3a3f3b;
+  --color-pine: #74c1a4;
+  --color-pine-strong: #96d5bd;
+  --color-pine-soft: #16322a;
+  --color-clay: #d89572;
+  --color-clay-soft: #33231b;
+  --color-amber: #d8b371;
+  --color-amber-soft: #2c2517;
+  --color-danger: #e08b84;
+  --color-danger-soft: #331d1b;
+  --shadow-flat: 0 1px 0 0 rgb(0 0 0 / 0.4);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -16px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 18px 40px -24px rgb(0 0 0 / 0.7);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-pine-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* A slim, quiet scrollbar that does not fight the paper surface. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@layer components {
+  /* Letter-spaced small caps used for section eyebrows and metadata labels. */
+  .eyebrow {
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .hairline {
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      var(--color-line-strong),
+      transparent
+    );
+    height: 1px;
+  }
+
+  .paper-grid {
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+
+  .prose-flow {
+    max-width: 68ch;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prose-flow p + p {
+    margin-top: 0.85em;
+  }
+}
+
+/* Respect the system preference unless the user has explicitly chosen a theme. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

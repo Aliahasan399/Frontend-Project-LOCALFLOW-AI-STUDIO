@@ -1,0 +1,29 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+
+.env
+.env.*
+!.env.example
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+*.log
+
+# Local model cache kept outside the repo
+models/
