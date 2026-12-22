@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { Card, CardHeader } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { EmptyState } from '@/components/feedback/EmptyState';
 import { useModelRuntime } from '@/stores/model-runtime';
 import { listSummaries } from '@/core/storage/repositories/summaries';
@@ -76,12 +76,10 @@ export default function DashboardPage() {
             Documents, results and model files stay in this browser. Nothing here is synced to an account.
           </p>
         </div>
-        <Button variant="primary">
-          <Link to="/app/documents" className="inline-flex items-center gap-2">
-            Import a document
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </Button>
+        <LinkButton to="/app/documents" variant="primary">
+          Import a document
+          <ArrowRight className="size-4" aria-hidden />
+        </LinkButton>
       </header>
 
       {isEmpty ? (
@@ -172,9 +170,9 @@ export default function DashboardPage() {
             title="Recent documents"
             eyebrow="Library"
             actions={
-              <Button variant="ghost" size="sm">
-                <Link to="/app/documents">View all</Link>
-              </Button>
+              <LinkButton to="/app/documents" variant="ghost" size="sm">
+                View all
+              </LinkButton>
             }
           />
           <div className="p-4">
@@ -186,9 +184,10 @@ export default function DashboardPage() {
                 title="No documents yet"
                 description="Import a file to extract its text. Nothing is uploaded; extraction happens in a worker on this device."
                 action={
-                  <Button variant="secondary" size="sm" leadingIcon={<PlusCircle className="size-4" aria-hidden />}>
-                    <Link to="/app/documents">Import a document</Link>
-                  </Button>
+                  <LinkButton to="/app/documents" variant="secondary" size="sm">
+                    <PlusCircle className="size-4" aria-hidden />
+                    Import a document
+                  </LinkButton>
                 }
               />
             ) : (
@@ -246,9 +245,9 @@ export default function DashboardPage() {
                   <span className="font-mono text-[0.75rem]">{(runtime.loadDurationMs / 1000).toFixed(1)} s</span>
                 </div>
               ) : null}
-              <Button variant="secondary" size="sm" className="w-full">
-                <Link to="/app/models">Manage models</Link>
-              </Button>
+              <LinkButton to="/app/models" variant="secondary" size="sm" className="w-full">
+                Manage models
+              </LinkButton>
             </div>
           </Card>
 

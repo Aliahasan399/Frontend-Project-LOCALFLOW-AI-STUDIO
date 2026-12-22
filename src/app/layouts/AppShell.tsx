@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { cx } from '@/lib/cx';
+import { useOnlineStatus } from '@/lib/pwa';
 import { usePreferences } from '@/stores/preferences';
 import { ThemeToggle } from '@/components/navigation/ThemeToggle';
 import { CommandPalette } from '@/components/navigation/CommandPalette';
@@ -63,6 +64,7 @@ export const NAV_GROUPS: Array<{ label: string; items: NavItem[] }> = [
 
 export function AppShell() {
   const { sidebarCollapsed, toggleSidebar } = usePreferences();
+  const online = useOnlineStatus();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
@@ -117,7 +119,14 @@ export function AppShell() {
         )}
       >
         <div className="flex h-16 items-center justify-between gap-2 border-b border-[var(--color-line)] px-4">
-          <NavLink to="/" className="flex items-center gap-2.5 overflow-hidden" aria-label="LocalFlow home">
+          <NavLink
+            to="/"
+            className="flex items-center gap-2.5 overflow-hidden"
+            // Only label the icon-only (collapsed) state; when expanded the
+            // visible wordmark is the accessible name, which keeps the
+            // visible-text and accessible-name in agreement.
+            aria-label={sidebarCollapsed ? 'LocalFlow AI Studio' : undefined}
+          >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-ink)] text-[var(--color-paper)]">
               <Layers className="size-4" aria-hidden />
             </span>
@@ -222,6 +231,15 @@ export function AppShell() {
                 <span className="size-1.5 rounded-full bg-[var(--color-pine)]" aria-hidden />
                 Local inference only
               </span>
+              {!online ? (
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-amber)] bg-[var(--color-amber-soft)] px-2 py-0.5 text-[var(--color-amber)]"
+                  role="status"
+                >
+                  <span className="size-1.5 rounded-full bg-[var(--color-amber)]" aria-hidden />
+                  Offline · cached shell active
+                </span>
+              ) : null}
             </div>
           </div>
 

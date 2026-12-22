@@ -43,6 +43,33 @@ export default tseslint.config(
     },
   },
   {
+    // The hand-written service worker is plain, standalone JS. It lives in the
+    // service-worker global scope (self, caches, clients) rather than the
+    // document scope, so it needs its own globals.
+    files: ['public/sw.js'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'script',
+      globals: {
+        ...globals.serviceworker,
+      },
+    },
+  },
+  {
+    // Verification/tooling scripts run in Node but embed browser code inside
+    // page.evaluate / addInitScript callbacks, so they legitimately reference
+    // both sets of globals.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+      },
+    },
+  },
+  {
     files: ['tests/**/*.{ts,tsx}', '*.config.{ts,js}'],
     rules: {
       'no-console': 'off',

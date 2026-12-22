@@ -161,6 +161,7 @@ export default function DocumentsPage() {
           accept={ACCEPTED_EXTENSIONS}
           multiple
           className="sr-only"
+          aria-label="Import documents"
           onChange={(event) => {
             if (event.target.files) void importFiles(event.target.files);
             event.target.value = '';

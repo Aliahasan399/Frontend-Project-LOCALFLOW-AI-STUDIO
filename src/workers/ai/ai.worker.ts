@@ -130,15 +130,43 @@ function progressReporter(requestId: string, modelId: string) {
   };
 }
 
-async function createPipeline(modelId: string, backend: AiBackend, requestId: string): Promise<TextGenerationPipeline> {
-  const startedAt = performance.now();
+/**
+ * True only when the browser exposes the WebGPU API *and* can actually hand out
+ * an adapter. Headless browsers, VMs and machines with the GPU disabled expose
+ * `navigator.gpu` but `requestAdapter()` resolves to null; asking onnxruntime
+ * for a WebGPU session there fails hard. Probing first lets us downgrade the
+ * same model to WASM instead of surfacing an adapter error to the user.
+ */
+async function hasUsableWebGpuAdapter(): Promise<boolean> {
+  try {
+    if (typeof navigator === 'undefined' || !navigator.gpu) return false;
+    const adapter = await navigator.gpu.requestAdapter();
+    return adapter !== null;
+  } catch {
+    return false;
+  }
+}
+
+interface CreatedPipeline {
+  instance: TextGenerationPipeline;
+  /** The backend the pipeline actually ended up on (may differ from the request). */
+  backend: AiBackend;
+}
+
+async function createPipeline(modelId: string, backend: AiBackend, requestId: string): Promise<CreatedPipeline> {
+  // Honour a WebGPU request only when a real adapter exists; otherwise run the
+  // same model on WASM so the user gets output instead of an adapter error.
+  if (backend === 'webgpu' && !(await hasUsableWebGpuAdapter())) {
+    backend = 'wasm';
+  }
 
   try {
-    return await pipeline('text-generation', modelId, {
-      device: backend === 'webgpu' ? 'webgpu' : 'wasm',
+    const instance = await pipeline('text-generation', modelId, {
+      device: backend,
       dtype: 'q4f16',
       progress_callback: progressReporter(requestId, modelId),
     });
+    return { instance, backend };
   } catch (error) {
     if (backend !== 'webgpu') throw error;
 
@@ -158,9 +186,7 @@ async function createPipeline(modelId: string, backend: AiBackend, requestId: st
       dtype: 'q4f16',
       progress_callback: progressReporter(requestId, modelId),
     });
-
-    void startedAt;
-    return instance;
+    return { instance, backend: 'wasm' };
   }
 }
 
@@ -178,9 +204,10 @@ async function loadModel(modelId: string, backend: AiBackend, requestId: string)
   const startedAt = performance.now();
 
   try {
-    const instance = await createPipeline(modelId, backend, requestId);
-    // createPipeline may have fallen back to WASM internally.
-    const actualBackend: AiBackend = (instance as unknown as { device?: string }).device === 'webgpu' ? 'webgpu' : backend;
+    // createPipeline reports the backend it actually used: it downgrades a
+    // WebGPU request to WASM when no real adapter exists, and retries on WASM
+    // if a WebGPU session fails to initialise. The UI must show that truth.
+    const { instance, backend: actualBackend } = await createPipeline(modelId, backend, requestId);
 
     loaded = { kind: 'text-generation', modelId, backend: actualBackend, instance };
     reply({

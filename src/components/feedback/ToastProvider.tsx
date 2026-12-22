@@ -102,9 +102,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={api}>
       {children}
       {createPortal(
+        // aria-live alone makes this a live region; each toast carries its own
+        // role="status"/"alert". An aria-label here would be prohibited on a
+        // generic div (axe: aria-prohibited-attr).
         <div
           aria-live="polite"
-          aria-label="Notifications"
           className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6"
         >
           {toasts.map((toast) => (

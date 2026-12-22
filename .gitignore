@@ -27,3 +27,7 @@ npm-debug.log*
 
 # Local model cache kept outside the repo
 models/
+
+# Persistent browser profile used by scripts/verify-inference.mjs (caches the
+# downloaded model so re-runs are fast). Never commit this.
+.verify-profile/

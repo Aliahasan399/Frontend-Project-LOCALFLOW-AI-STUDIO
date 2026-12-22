@@ -18,7 +18,9 @@
   --color-paper-sunken: #efece5;
   --color-ink: #191b1a;
   --color-ink-soft: #454845;
-  --color-ink-muted: #71746f;
+  /* Darkened from #71746f so muted text clears the 4.5:1 WCAG AA threshold on
+     every paper surface (paper, paper-raised and paper-sunken). */
+  --color-ink-muted: #666963;
   --color-line: #e0dcd2;
   --color-line-strong: #c9c4b7;
   --color-pine: #1d5c4a;

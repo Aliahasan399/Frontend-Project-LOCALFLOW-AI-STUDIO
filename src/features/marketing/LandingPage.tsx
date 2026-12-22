@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { useTheme } from '@/app/providers/ThemeProvider';
 import { ThemeToggle } from '@/components/navigation/ThemeToggle';
 
@@ -74,7 +74,7 @@ export function LandingPage() {
 
       <header className="sticky top-0 z-40 border-b border-[var(--color-line)] bg-[var(--color-paper)]/92 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="LocalFlow AI Studio home">
+          <Link to="/" className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-ink)] text-[var(--color-paper)]">
               <Layers className="size-4" aria-hidden />
             </span>
@@ -134,15 +134,13 @@ export function LandingPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button variant="primary" size="lg">
-                  <Link to="/app" className="inline-flex items-center gap-2">
-                    Enter the studio
-                    <ArrowRight className="size-4" aria-hidden />
-                  </Link>
-                </Button>
-                <Button variant="secondary" size="lg">
-                  <Link to="/app/models">Inspect the models</Link>
-                </Button>
+                <LinkButton to="/app" variant="primary" size="lg">
+                  Enter the studio
+                  <ArrowRight className="size-4" aria-hidden />
+                </LinkButton>
+                <LinkButton to="/app/models" variant="secondary" size="lg">
+                  Inspect the models
+                </LinkButton>
               </div>
 
               <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-[var(--color-line)] pt-6">
@@ -336,15 +334,14 @@ export function LandingPage() {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button variant="primary" size="lg">
-                <Link to="/app" className="inline-flex items-center gap-2">
-                  Open LocalFlow
-                  <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              </Button>
-              <Button variant="outline" size="lg" leadingIcon={<PenLine className="size-4" aria-hidden />}>
-                <Link to="/app/writing">Try the writing studio</Link>
-              </Button>
+              <LinkButton to="/app" variant="primary" size="lg">
+                Open LocalFlow
+                <ArrowRight className="size-4" aria-hidden />
+              </LinkButton>
+              <LinkButton to="/app/writing" variant="outline" size="lg">
+                <PenLine className="size-4" aria-hidden />
+                Try the writing studio
+              </LinkButton>
             </div>
           </div>
         </section>

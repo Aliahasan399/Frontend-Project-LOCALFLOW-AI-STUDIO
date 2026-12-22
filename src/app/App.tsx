@@ -17,7 +17,13 @@ const ModelsPage = lazy(() => import('@/features/models/ModelsPage'));
 const PerformancePage = lazy(() => import('@/features/performance/PerformancePage'));
 const PrivacyPage = lazy(() => import('@/features/privacy/PrivacyPage'));
 const SettingsPage = lazy(() => import('@/features/settings/SettingsPage'));
-const ComingSoonPage = lazy(() => import('@/features/placeholders/ComingSoonPage'));
+const WritingStudioPage = lazy(() => import('@/features/writing/WritingStudioPage'));
+const DocumentChatPage = lazy(() => import('@/features/chat/DocumentChatPage'));
+const ComparePage = lazy(() => import('@/features/compare/ComparePage'));
+const MeetingsPage = lazy(() => import('@/features/meetings/MeetingsPage'));
+const TemplatesPage = lazy(() => import('@/features/templates/TemplatesPage'));
+const RedactionPage = lazy(() => import('@/features/redaction/RedactionPage'));
+const JobsPage = lazy(() => import('@/features/jobs/JobsPage'));
 
 interface BoundaryProps {
   children: ReactNode;
@@ -139,15 +145,21 @@ function AppRoutes() {
             </RouteBoundary>
           }
         />
-        {['chat', 'writing', 'compare', 'meetings', 'templates', 'jobs', 'redaction'].map((slug) => (
+        {[
+          { slug: 'chat', element: <DocumentChatPage /> },
+          { slug: 'writing', element: <WritingStudioPage /> },
+          { slug: 'compare', element: <ComparePage /> },
+          { slug: 'meetings', element: <MeetingsPage /> },
+          { slug: 'templates', element: <TemplatesPage /> },
+          { slug: 'jobs', element: <JobsPage /> },
+          { slug: 'redaction', element: <RedactionPage /> },
+        ].map(({ slug, element }) => (
           <Route
             key={slug}
             path={slug}
             element={
               <RouteBoundary>
-                <Suspense fallback={<PageSkeleton />}>
-                  <ComingSoonPage slug={slug} />
-                </Suspense>
+                <Suspense fallback={<PageSkeleton />}>{element}</Suspense>
               </RouteBoundary>
             }
           />
