@@ -14,6 +14,7 @@ import type { AiBackend, ExtractedDocument, SummaryStyle } from '@/core/types';
 import type { ChatMessage, SourceChunk } from '@/workers/workers.protocol';
 import { countTokens, generateText, loadModel, AiWorkerError, type LoadProgress } from '@/core/ai/inference/client';
 import { getModel } from '@/core/ai/model-registry/models';
+import { useModelRuntime } from '@/stores/model-runtime';
 import { planChunks } from './chunk-planner';
 import { buildChunkMessages, buildCombineMessages, cleanSummary, getStyle, SUMMARY_STYLES } from './prompts';
 
@@ -87,6 +88,9 @@ export async function runSummaryPipeline(options: SummaryPipelineOptions): Promi
     onProgress({ stage: 'planning', step: 0, totalSteps: 1, label: 'Loading the local model' });
     const loaded = await loadModel(modelId, backend, options.onModelLoad);
     backend = loaded.backend;
+    // Keep the runtime store truthful for non-dialog load paths (workspace,
+    // queue jobs): status + load duration feed the Diagnostics screen.
+    useModelRuntime.getState().markReady(loaded.backend, loaded.durationMs);
   }
 
   assertNotAborted(signal);

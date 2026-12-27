@@ -12,8 +12,12 @@ export function registerServiceWorker(): void {
   if (!import.meta.env.PROD) return;
   if (!('serviceWorker' in navigator)) return;
 
+  // BASE_URL-aware so the worker also works on sub-path hosts (e.g. GitHub
+  // Pages project sites). For a root deploy this is exactly '/sw.js' + '/'.
+  const baseUrl = import.meta.env.BASE_URL || '/';
+
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((error: unknown) => {
+    navigator.serviceWorker.register(`${baseUrl}sw.js`, { scope: baseUrl }).catch((error: unknown) => {
       console.warn('Service worker registration failed:', error);
     });
   });

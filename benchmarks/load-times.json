@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-22T16:23:41.738Z",
+  "warmTrials": [
+    {
+      "trial": 1,
+      "wallMs": 20731,
+      "tokensPerSecond": 1.44,
+      "metrics": "9.74 s · 1.44 tok/s · Clarity",
+      "backend": "webgpu",
+      "loadText": "9.78 s",
+      "loadMs": 9780
+    },
+    {
+      "trial": 2,
+      "wallMs": 11157,
+      "tokensPerSecond": 4.6,
+      "metrics": "3.04 s · 4.6 tok/s · Clarity",
+      "backend": "webgpu",
+      "loadText": "6.98 s",
+      "loadMs": 6980
+    },
+    {
+      "trial": 3,
+      "wallMs": 12614,
+      "tokensPerSecond": 4.19,
+      "metrics": "3.58 s · 4.19 tok/s · Clarity",
+      "backend": "webgpu",
+      "loadText": "7.83 s",
+      "loadMs": 7830
+    }
+  ],
+  "coldTrial": {
+    "wallMs": 132688,
+    "tokensPerSecond": 1.82,
+    "metrics": "8.78 s · 1.82 tok/s · Clarity",
+    "backend": "webgpu",
+    "loadText": "2m 4s",
+    "loadMs": 124000
+  },
+  "sanityWarm": {
+    "wallMs": 9797,
+    "tokensPerSecond": 5.37,
+    "metrics": "2.61 s · 5.37 tok/s · Clarity",
+    "backend": "webgpu",
+    "loadText": "6.45 s",
+    "loadMs": 6450
+  },
+  "summary": {
+    "warmLoadMedianMs": 7830,
+    "coldLoadMs": 124000,
+    "backend": "webgpu"
+  }
+}

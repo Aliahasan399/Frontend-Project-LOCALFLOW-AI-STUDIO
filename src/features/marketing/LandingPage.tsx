@@ -191,14 +191,14 @@ export function LandingPage() {
                       </div>
                       <div className="mt-2 space-y-1.5 rounded-[var(--radius-sm)] border border-[var(--color-line)] bg-[var(--color-paper-raised)] p-3">
                         <div className="flex items-center justify-between text-[0.6875rem] text-[var(--color-ink-muted)]">
-                          <span>Qwen2.5-0.5B-Instruct · q4f16</span>
+                          <span>SmolLM2 360M Instruct · q4f16</span>
                           <span className="font-mono">webgpu</span>
                         </div>
                         <div className="h-1 overflow-hidden rounded-full bg-[var(--color-paper-sunken)]">
                           <div className="h-full w-2/3 rounded-full bg-[var(--color-pine)]" />
                         </div>
                         <p className="font-mono text-[0.625rem] text-[var(--color-ink-muted)]">
-                          writing tokens… 41.2 tok/s
+                          writing tokens… 12.4 tok/s
                         </p>
                       </div>
                     </div>

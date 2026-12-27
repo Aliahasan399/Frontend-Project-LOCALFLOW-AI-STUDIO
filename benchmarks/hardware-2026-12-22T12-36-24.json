@@ -1,0 +1,240 @@
+{
+  "generatedAt": "2026-12-22T12:20:13.827Z",
+  "machine": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 12,
+    "deviceMemoryGb": 16
+  },
+  "gpu": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "secureContext": true,
+    "gpuApiExposed": true,
+    "hardwareConcurrency": 12,
+    "deviceMemoryGb": 16,
+    "adapter": {
+      "available": true,
+      "isFallbackAdapter": null,
+      "vendor": "intel",
+      "architecture": "gen-12lp",
+      "device": "",
+      "description": ""
+    },
+    "heapAvailable": true
+  },
+  "extraction": {
+    "quarterly-report.txt": {
+      "ms": 126,
+      "appReported": "quarterly-report.txt · 327 words in 0.0 s"
+    },
+    "quarterly-report.pdf": {
+      "ms": 831,
+      "appReported": "quarterly-report.pdf · 327 words in 0.7 s"
+    },
+    "quarterly-report.docx": {
+      "error": "TimeoutError: locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Delete quarterly-report.docx') to be visible\u001b[22m\n"
+    },
+    "sales.csv": {
+      "ms": 61,
+      "appReported": "sales.csv · 49 words in 0.0 s"
+    },
+    "meeting-notes.md": {
+      "ms": 106,
+      "appReported": "meeting-notes.md · 106 words in 0.0 s"
+    }
+  },
+  "edgeCases": {
+    "invalidPdf": "handled: an error message was shown",
+    "emptyTxt": "handled: an explanatory message was shown"
+  },
+  "webgpuSession": {
+    "label": "webgpu",
+    "channel": "chrome",
+    "profileDir": ".hw-profile",
+    "gpuStubbed": false,
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "secureContext": true,
+      "gpuApiExposed": true,
+      "hardwareConcurrency": 12,
+      "deviceMemoryGb": 16,
+      "adapter": {
+        "available": true,
+        "isFallbackAdapter": null,
+        "vendor": "intel",
+        "architecture": "gen-12lp",
+        "device": "",
+        "description": ""
+      },
+      "heapAvailable": true
+    },
+    "cold": {
+      "wallMs": 143588,
+      "tokensPerSecond": 1.7,
+      "metricsText": "21.14 s · 1.7 tok/s · Clarity",
+      "outputChars": 235,
+      "outputPreview": "\"The quarterly revenue increased by 10 percent, primarily due to improved retention in the mid-market segment. The support volume also expanded at a faster rate",
+      "durationText": "21.14 s",
+      "loadMs": null,
+      "heapAfterMB": 5,
+      "heapBeforeMB": 2.8
+    },
+    "warmTrials": [
+      {
+        "wallMs": 11220,
+        "tokensPerSecond": 7.21,
+        "metricsText": "4.16 s · 7.21 tok/s · Clarity",
+        "outputChars": 192,
+        "outputPreview": "\"The quarterly revenue increased by 14% due to strong growth in the mid-market segment, primarily driven by improved retention. The number of support volumes al",
+        "durationText": "4.16 s",
+        "loadMs": null
+      },
+      {
+        "wallMs": 22247,
+        "tokensPerSecond": 2.23,
+        "metricsText": "15.68 s · 2.23 tok/s · Clarity",
+        "outputChars": 227,
+        "outputPreview": "\"The quarterly revenue increased by 14%, primarily due to improved retention in the mid-market segment. The support volume also expanded at a faster rate than h",
+        "durationText": "15.68 s",
+        "loadMs": null
+      }
+    ],
+    "summarisation": [],
+    "extraction": {
+      "quarterly-report.txt": {
+        "ms": 126,
+        "appReported": "quarterly-report.txt · 327 words in 0.0 s"
+      },
+      "quarterly-report.pdf": {
+        "ms": 831,
+        "appReported": "quarterly-report.pdf · 327 words in 0.7 s"
+      },
+      "quarterly-report.docx": {
+        "error": "TimeoutError: locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Delete quarterly-report.docx') to be visible\u001b[22m\n"
+      },
+      "sales.csv": {
+        "ms": 61,
+        "appReported": "sales.csv · 49 words in 0.0 s"
+      },
+      "meeting-notes.md": {
+        "ms": 106,
+        "appReported": "meeting-notes.md · 106 words in 0.0 s"
+      }
+    },
+    "edgeCases": {
+      "invalidPdf": "handled: an error message was shown",
+      "emptyTxt": "handled: an explanatory message was shown"
+    },
+    "mainThread": {
+      "idle": {
+        "frames": 239,
+        "meanMs": 13.33,
+        "maxMs": 16.5
+      },
+      "duringInference": {
+        "frames": 599,
+        "meanMs": 15.69,
+        "maxMs": 142.2
+      }
+    },
+    "memory": {},
+    "errors": [
+      "ReferenceError: expectBackend is not defined"
+    ]
+  },
+  "wasmSession": {
+    "label": "wasm",
+    "channel": "chrome",
+    "profileDir": ".hw-profile-wasm",
+    "gpuStubbed": true,
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "secureContext": true,
+      "gpuApiExposed": false,
+      "hardwareConcurrency": 12,
+      "deviceMemoryGb": 16,
+      "adapter": null,
+      "heapAvailable": true
+    },
+    "cold": {
+      "wallMs": 212923,
+      "tokensPerSecond": 0.39,
+      "metricsText": "1m 33s · 0.39 tok/s · Clarity",
+      "outputChars": 234,
+      "outputPreview": "\"The quarterly revenue increased by 14 percent, primarily due to improved retention in the mid-market segment. The support volume also expanded at a faster rate",
+      "durationText": "1m 33s",
+      "loadMs": null,
+      "heapAfterMB": 7,
+      "heapBeforeMB": 2.8
+    },
+    "warmTrials": [
+      {
+        "wallMs": 128863,
+        "tokensPerSecond": 0.29,
+        "metricsText": "2m 3s · 0.29 tok/s · Clarity",
+        "outputChars": 238,
+        "outputPreview": "\"The quarterly revenue increased by 14 percent, primarily due to improved retention in the mid-market segment. The support volume also expanded more quickly tha",
+        "durationText": "2m 3s",
+        "loadMs": null
+      },
+      {
+        "wallMs": 88787,
+        "tokensPerSecond": 0.33,
+        "metricsText": "1m 22s · 0.33 tok/s · Clarity",
+        "outputChars": 193,
+        "outputPreview": "\"The quarterly revenue increased by 14% due to better performance in the mid-market segment, where support volume rose faster than headcount. Two enterprise ren",
+        "durationText": "1m 22s",
+        "loadMs": null
+      }
+    ],
+    "summarisation": [],
+    "extraction": {
+      "quarterly-report.txt": {
+        "ms": 130,
+        "appReported": "quarterly-report.txt · 327 words in 0.0 s"
+      },
+      "quarterly-report.pdf": {
+        "ms": 1342,
+        "appReported": "quarterly-report.pdf · 327 words in 0.8 s"
+      },
+      "quarterly-report.docx": {
+        "error": "TimeoutError: locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Delete quarterly-report.docx') to be visible\u001b[22m\n"
+      },
+      "sales.csv": {
+        "ms": 100,
+        "appReported": "sales.csv · 49 words in 0.0 s"
+      },
+      "meeting-notes.md": {
+        "ms": 100,
+        "appReported": "meeting-notes.md · 106 words in 0.0 s"
+      }
+    },
+    "edgeCases": {
+      "invalidPdf": "handled: an error message was shown",
+      "emptyTxt": "handled: an explanatory message was shown"
+    },
+    "mainThread": {
+      "idle": {
+        "frames": 239,
+        "meanMs": 13.31,
+        "maxMs": 15.3
+      },
+      "duringInference": {
+        "frames": 599,
+        "meanMs": 14.55,
+        "maxMs": 101.7
+      }
+    },
+    "memory": {},
+    "errors": [
+      "ReferenceError: expectBackend is not defined"
+    ]
+  },
+  "pwa": {
+    "manifestStatus": 200,
+    "serviceWorkerStatus": 200,
+    "serviceWorkerRegistered": true,
+    "offlineShellLoads": true,
+    "offlineInferenceWorks": true
+  },
+  "notes": []
+}

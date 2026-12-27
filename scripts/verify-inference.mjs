@@ -21,7 +21,7 @@
  * Usage: node scripts/verify-inference.mjs
  */
 import { chromium } from '@playwright/test';
-import { spawn } from 'node:child_process';
+import { spawn, execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -55,7 +55,7 @@ async function main() {
   fs.mkdirSync(PROFILE_DIR, { recursive: true });
 
   log('Starting vite preview server…');
-  const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
+  const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--bypass-lock'], {
     cwd: projectRoot,
     stdio: 'ignore',
     shell: true,
@@ -200,12 +200,12 @@ async function main() {
     console.log('VERIFY_RESULT_JSON_END');
   } finally {
     if (context) await context.close().catch(() => undefined);
-    // Kill the whole process tree. `server.kill()` alone only stops the
-    // shell/npx wrapper on Windows and would orphan the vite process still
-    // holding the port (and Vite's command lock).
+    // Kill the whole process tree with execSync: a non-awaited spawn dies with
+    // the parent and orphans the vite process (holding the port and Vite's
+    // project command lock).
     try {
       if (process.platform === 'win32') {
-        spawn('taskkill', ['/PID', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
+        execSync(`taskkill /PID ${server.pid} /T /F`, { stdio: 'ignore' });
       } else {
         process.kill(-server.pid, 'SIGKILL');
       }

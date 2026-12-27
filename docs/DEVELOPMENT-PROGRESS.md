@@ -106,6 +106,148 @@ extraction (17), RAG retrieval scoring (11), job queue (7).
 | E2E (smoke + a11y) | `npm run e2e` | 22/22 pass |
 | Inference | `node scripts/verify-inference.mjs` | verified — see PERFORMANCE.md |
 
+## Phase 7 — Post-completion audit, hardware verification & hardening
+
+- **Fresh baseline audit:** every gate re-run from scratch (types, lint, 106
+  unit tests, build, 22 E2E) — all green before touching anything.
+- **Sample fixtures:** dependency-free generators for realistic test documents
+  (`scripts/make-fixtures.mjs`): multi-page PDF assembled by hand (valid xref),
+  minimal store-method ZIP DOCX, TXT/MD/CSV, plus invalid and empty edge-case
+  files. Verified against the app's own parsers (`scripts/verify-fixtures.mjs`)
+  — caught and fixed a fixture bug (trailing blank line created an empty page).
+- **Real bug found and fixed — DOCX imports were broken in the browser:**
+  `extractDocx` used `DOMParser`, which does not exist in dedicated workers, so
+  every DOCX import crashed the extraction worker. Fixed by switching to
+  `mammoth.extractRawText` (also removes any HTML parsing of untrusted content).
+  Caught only by driving the real UI (`scripts/ui-import-check.mjs`, 9/9 pass).
+- **Dependency cleanup:** `marked`, `dompurify`, `motion` found with zero
+  imports project-wide and removed. Production tree: 11 packages.
+- **Hardware benchmark** (`scripts/hw-benchmark.mjs`): controlled WebGPU and
+  WASM sessions in visible Chrome with dedicated profiles on the target machine
+  (i5-12400, Intel UHD 730, 16 GB). Backend separation enforced by deleting
+  `navigator.gpu` from the main thread before app scripts run and asserted from
+  the app's persisted records. **WebGPU execution confirmed by the app's own
+  records** (`backend=webgpu` on every summarisation run); WASM runs stayed
+  `gpuApiExposed=false`. Raw data committed in `benchmarks/`. Numbers in
+  PERFORMANCE.md.
+- **Real bug found and fixed — runtime store never updated outside the consent
+  dialog:** the benchmark's load-time reads kept returning null, which exposed
+  that `markReady` was only called from `ModelConsentDialog`. Any load through
+  `runLocalTask` or the summarisation pipeline left Diagnostics claiming "None
+  loaded" and could never short-circuit a redundant load. Fixed in both load
+  paths; `scripts/measure-load-times.mjs` now measures cold/warm load from the
+  app's own figures.
+- **Measurement caveat learned:** rAF-based frame probes are throttled to ~1 Hz
+  when the browser window is occluded (Chromium background throttling). Run 1's
+  probes (idle ≈13.3 ms vs during-inference ≈15.7 ms) are the reported
+  responsiveness numbers; run 2's throttled probe is documented, not hidden.
+- **Benchmark tooling bugs fixed during the run** (each found by evidence,
+  each fixed in the scripts, none in the app): a variable-name error that
+  crashed summarisation trials; load-time reads that wiped the runtime store by
+  navigating with full page loads instead of in-SPA; orphaned preview servers
+  (un-awaited `taskkill`) holding Vite's project command lock — cleanup is now
+  synchronous (`execSync`) and servers start with `--bypass-lock` +
+  `--strictPort`; a `:text-is()` locator that matched nothing (Playwright picks
+  the smallest text element, and the nav anchor also contains an icon); a
+  reader looking for a "Last load" label that does not exist (the real metric
+  is "Cold model load"); and the discovery that the **Cache API is partitioned
+  per origin including port** — cross-port "warm" runs were silently cold.
+- **Load times now measured from the app's own records:** cold (download +
+  init) **124 s**, warm init median **7.8 s**, `backend=webgpu` on every load
+  — which also proves the `markReady` fix end to end.
+- **PWA hardening:** service-worker registration is now `BASE_URL`-aware so
+  sub-path hosts (GitHub Pages) work.
+- **Security review** (fresh): `npm audit` 0 vulnerabilities; full-tree licence
+  scan (all permissive); secret scan of source + full git history (clean);
+  personal-path scan of public docs (clean); no HTML rendering anywhere.
+  Record in SECURITY.md.
+- **Release prep:** MIT LICENSE, package metadata (repository, keywords,
+  version 1.0.0), deployment guide, release checklist, demo script, interview
+  preparation (19 topics), manual-QA driver.
+
+## Phase 6 — Code-quality review (record of what was inspected)
+
+- **Dependencies:** three production deps had zero imports project-wide
+  (`marked`, `dompurify`, `motion`) — removed; the runtime tree is now 11
+  packages. `sharp` remains only as a Transformers.js transitive (vision
+  pipelines; Apache-2.0). Licence scan re-run after removal: all permissive.
+- **Duplicate model initialisation:** the `modelAlreadyLoaded` short-circuit
+  existed, but the runtime store was never marked ready outside the consent
+  dialog — redundant load round-trips and stale diagnostics. Fixed via
+  `markReady` in both load paths (Phase 7); load short-circuiting now works.
+- **Worker lifecycle:** PDF.js loading tasks are destroyed on every exit path
+  (success, parse failure, password, cancellation); worker restarts are counted
+  and surfaced in Diagnostics; the document worker extracts pages sequentially
+  to bound memory on integrated GPUs.
+- **Bundle & code splitting:** route-level lazy loading plus manual chunks
+  (`ai-runtime`, `pdf-parser`, `docx-parser`) verified in build output — main
+  bundle ≈302 kB (94 kB gzip); heavy libraries download only when their screen
+  opens.
+- **IndexedDB patterns:** every access goes through repositories with Zod
+  validation at the read boundary; explicit schema versions; `fingerprint`
+  dedupes re-imports; RAG index caches invalidate on text-hash change.
+- **Large documents:** 40-chunk ceiling with reported truncation, sequential
+  page extraction, and token-batched streaming re-renders (~24 chars) so a long
+  document cannot queue unbounded work or thrash React.
+- **Cache lifecycle:** inspect (complete/partial/empty/unavailable) and purge
+  are exposed in the Model Manager and Privacy centre; warm runs verified at
+  zero network requests.
+- **Error boundaries & failure surfaces:** per-route boundaries with reset;
+  worker and AI failures surface as toasts/inline errors with actionable text;
+  no telemetry by design.
+- **Deliberately not changed:** the working deterministic logic (diff, parsers,
+  chunk planner) and the visual identity — refactors without an evidence-backed
+  problem are churn, not quality.
+
+## Phase 8 — Manual QA and release hardening (record)
+
+The QA driver (`scripts/manual-qa.mjs`) runs the real app in a visible Chrome
+session with a dedicated disposable profile, exercises every workflow the way a
+user would, saves results incrementally to `benchmarks/qa-manual.json`, and
+captures screenshots into `docs/screenshots/`. Full per-check results live in
+[`QA-REPORT.md`](QA-REPORT.md).
+
+Run history:
+
+- **Run #1 — 31/39.** Eight failures triaged: five were harness bugs (completion
+  signals based on on-screen text instead of ground truth, stale toasts
+  intercepting clicks, cascade races), the rest fed the fixes below.
+- **Run #2 — 36/38 before an environment restart.** Produced the run's most
+  valuable finding (D3): asked an unanswerable question, the small model
+  answered correctly from pretrained knowledge and emitted citation markers at
+  unrelated document pages.
+- **Run #3 — 47/51, browser crash after check J2.** All four failures
+  root-caused: D3 (app gap — no evidence floor), F1 (harness race — the page H1
+  "Notes into *decisions* and actions" matched `/Decisions/i` on mount, so the
+  body assertion ran before the extraction rendered), J2 (harness — the
+  "Estimated usage" row is rendered on Diagnostics, not Privacy), J3 (collateral
+  of the crash; the backup-export code itself is trivial).
+- **Run #4 — 52/55, no crash.** D3, F1, J2 and J3 all passed; exposed B2
+  (count-based IDB predicate anomaly) and K1/K2 (section K had never truly run;
+  missing navigation to Privacy). Added a structural single-run guard to
+  `useSummaryRunner` so two `start()` calls in one tick cannot double-run.
+- **Run #5 — 55/55, all 11 workflows green.** Record-specific B2 predicate,
+  K-section navigation and K2 store-level wipe verification all passed.
+  Screenshot review of 16/16 images found one transient `"…"` capture on
+  `12-privacy.png` (harness settle-wait added).
+- **Run #6 — 54/55.** Settled privacy screenshot confirmed; one intermittent B7
+  failure (reload vs. IndexedDB transaction teardown) root-caused and fixed in
+  the driver by confirming durability before reload.
+- **Run #7 — 55/55, definitive clean run.** All 11 workflows and all 16 settled
+  screenshots; full per-check table in `QA-REPORT.md`.
+
+Fixes arising from QA:
+
+- **App:** deterministic weak-evidence gate for chat (`isInsufficientEvidence`,
+  cosine floor 0.15 for all-MiniLM-L6-v2) — refusal happens *before* the model
+  is invoked; rejected weak evidence is stored with the refusal for audit;
+  citations now carry document id + passage excerpt and render as a separate
+  "Retrieved evidence" disclosure; five new unit tests.
+- **Harness:** ground-truth completion signals (IndexedDB counts, history item
+  counts, article counts + Stop-button absence), stale-toast clearing, correct
+  theme-control targeting, self-diagnosing failure captures, page-error dump at
+  run end, screenshot captured before the (crash-prone) export step.
+
 ## Known limitations (carried forward)
 
 - Local inference is small-model inference; not a frontier-LLM experience.

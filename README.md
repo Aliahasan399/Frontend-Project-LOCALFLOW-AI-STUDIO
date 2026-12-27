@@ -13,6 +13,24 @@ to download** from Hugging Face, and the static app assets on a first visit.
 > wired; nothing is a "coming soon" placeholder. The honest limitations are
 > listed at the bottom of this file and in [`docs/SECURITY.md`](docs/SECURITY.md).
 
+## Screens
+
+Genuine captures of the running application (no mockups). Full set in
+[`docs/screenshots/`](docs/screenshots/).
+
+| | |
+| --- | --- |
+| ![Dashboard](docs/screenshots/01-dashboard.png) | ![Document workspace with a saved summary](docs/screenshots/04-workspace-summary.png) |
+| Dashboard with live device capabilities | Workspace: extracted text, summaries with real backend/timing metrics |
+| ![Document chat](docs/screenshots/06-document-chat.png) | ![Writing studio](docs/screenshots/05-writing-studio.png) |
+| Grounded chat with page citations | Streaming rewrite in the writing studio |
+| ![Comparison](docs/screenshots/07-compare.png) | ![Meeting notes](docs/screenshots/08-meetings.png) |
+| Deterministic word-level diff | Extraction with stated owners only |
+| ![Models](docs/screenshots/03-models.png) | ![Diagnostics](docs/screenshots/13-diagnostics.png) |
+| Model manager: size, licence, cache state | Diagnostics: backend, adapter, cache, queue |
+| ![Dark mode](docs/screenshots/16-dashboard-dark.png) | ![Landing page](docs/screenshots/15-landing-dark.png) |
+| Every token is a CSS variable; dark mode is free | The privacy story, up front |
+
 ---
 
 ## What it does
@@ -87,7 +105,7 @@ model runtime via the Cache API.
 ```bash
 npm run typecheck    # tsc -b --noEmit
 npm run lint         # eslint .
-npm test             # vitest run  (106 unit tests)
+npm test             # vitest run  (111 unit tests)
 npm run e2e          # playwright test  (needs `npx playwright install chromium`)
 ```
 
@@ -98,12 +116,43 @@ queue. End-to-end tests verify that every route renders a real screen (no
 placeholder remains) and audit five routes with axe-core for serious accessibility
 violations.
 
+Beyond the standard gates, the repository ships its own verification tooling —
+every number in the docs comes from one of these:
+
+| Command | What it proves |
+| --- | --- |
+| `npm run verify:fixtures` | sample documents parse with the app's own PDF.js/Mammoth |
+| `npm run check:imports` | every import format works through the real UI; invalid/empty files handled gracefully |
+| `npm run verify:inference` | real browser inference: download, generation, network boundary, throughput |
+| `npm run benchmark:hardware` | controlled WebGPU vs WASM sessions on real hardware (raw JSON in `benchmarks/`) |
+| `npm run measure:load-times` | cold/warm model load from the app's own runtime records |
+| `npm run probe:webgpu` | adapter/device availability + the backend-separation mechanism on this machine |
+| `node scripts/manual-qa.mjs` | full user-acceptance run over every workflow; raw results in `benchmarks/qa-manual.json`, report in `docs/QA-REPORT.md` |
+
 Real model inference is measured by driving the actual app in a browser and is
 reported honestly in [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — including the
-WebGPU→WASM adapter-probe bug it caught. No metrics in this repository are
-fabricated.
+WebGPU→WASM adapter-probe bug it caught and the DOCX worker bug the UI-level
+import checks caught. No metrics in this repository are fabricated.
+
+## Documentation map
+
+| Document | Contents |
+| --- | --- |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | contexts, worker boundaries, data flows, testing strategy |
+| [`docs/SECURITY.md`](docs/SECURITY.md) | the network boundary, consent model, honest limits, fresh audit record |
+| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) | measured WebGPU/WASM results, methodology, the bugs it caught |
+| [`docs/QA-REPORT.md`](docs/QA-REPORT.md) | user-acceptance results, workflow by workflow |
+| [`docs/DEVELOPMENT-PROGRESS.md`](docs/DEVELOPMENT-PROGRESS.md) | the build log, phase by phase |
+| [`docs/PORTFOLIO.md`](docs/PORTFOLIO.md) | the engineering case study |
+| [`docs/INTERVIEW-PREP.md`](docs/INTERVIEW-PREP.md) | 19 topics: concept → implementation → trade-offs → Q&A |
+| [`docs/DEMO.md`](docs/DEMO.md) | a 10-minute live demonstration script |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | static hosting, GitHub Pages, SPA fallbacks |
+| [`docs/RELEASE-CHECKLIST.md`](docs/RELEASE-CHECKLIST.md) | release-readiness status |
+| [`docs/adr/`](docs/adr/) | six architecture decision records |
 
 ## Project layout
+
+![LocalFlow architecture — main thread, workers, storage, and the consent-gated network boundary](docs/architecture.svg)
 
 ```
 src/

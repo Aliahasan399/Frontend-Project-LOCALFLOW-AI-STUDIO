@@ -16,7 +16,7 @@ import {
   listConversations,
   putIndex,
 } from '@/core/storage/repositories/conversations';
-import { buildRagMessages, indexDocument, retrieve, type ChunkIndexRecord, type RetrievedPassage } from '@/core/ai/rag/retrieval';
+import { buildRagMessages, indexDocument, isInsufficientEvidence, retrieve, type ChunkIndexRecord, type RetrievedPassage } from '@/core/ai/rag/retrieval';
 import { runLocalTask, TaskCancelledError } from '@/core/ai/tasks/run-task';
 import { modelsByTask } from '@/core/ai/model-registry/models';
 import { selectInitialBackend } from '@/core/ai/capabilities';
@@ -28,6 +28,29 @@ import { cx } from '@/lib/cx';
 import type { StoredDocument } from '@/core/types';
 
 const DEFAULT_MODEL_ID = 'HuggingFaceTB/SmolLM2-360M-Instruct';
+
+const EXCERPT_CHARACTERS = 220;
+
+/**
+ * Builds a stored citation from a retrieved passage. Citations always come
+ * from the retrieval pipeline — never from parsing model output — so a model
+ * cannot invent a document, page or reference that reaches the UI.
+ */
+function toCitation(passage: RetrievedPassage, index: number): NonNullable<ChatMessageRecord['citations']>[number] {
+  const excerpt =
+    passage.text.length > EXCERPT_CHARACTERS
+      ? `${passage.text.slice(0, EXCERPT_CHARACTERS)}…`
+      : passage.text;
+  return {
+    index: index + 1,
+    documentId: passage.documentId,
+    documentName: passage.documentName,
+    pageStart: passage.pageStart,
+    pageEnd: passage.pageEnd,
+    score: passage.score,
+    excerpt,
+  };
+}
 
 export default function DocumentChatPage() {
   const toast = useToast();
@@ -159,7 +182,12 @@ export default function DocumentChatPage() {
         topK: 4,
       });
 
-      if (!retrieved.passages.length) {
+      // Deterministic insufficient-evidence gate (QA finding D3): when
+      // retrieval produced no usable passages — or in vector mode the best
+      // cosine score sits below the weak-evidence floor — refuse without
+      // asking the model. A small model handed noise will answer from
+      // pretrained knowledge and dress the answer up with citation markers.
+      if (isInsufficientEvidence(retrieved.passages, retrieved.mode)) {
         const answer = 'The documents do not contain enough information to answer that.';
         await appendMessage(convo.id, {
           id: crypto.randomUUID(),
@@ -167,10 +195,18 @@ export default function DocumentChatPage() {
           content: answer,
           createdAt: Date.now(),
           mode: retrieved.mode,
+          // Store the weak evidence that was considered and rejected so the
+          // refusal is auditable, not magical.
+          citations: retrieved.passages.map((passage, index) => toCitation(passage, index)),
         });
         const latest = await getConversation(convo.id);
         if (latest) setConversation(latest);
-        toast.info('No matching passages', 'Try different wording or index more documents.');
+        toast.info(
+          retrieved.passages.length ? 'Evidence too weak to ground an answer' : 'No matching passages',
+          retrieved.passages.length
+            ? 'The best-matching passages were not relevant, so the model was not asked to guess.'
+            : 'Try different wording or index more documents.',
+        );
         return;
       }
 
@@ -194,13 +230,7 @@ export default function DocumentChatPage() {
         content: result.text,
         createdAt: Date.now(),
         mode: retrieved.mode,
-        citations: retrieved.passages.map((passage, index) => ({
-          index: index + 1,
-          documentName: passage.documentName,
-          pageStart: passage.pageStart,
-          pageEnd: passage.pageEnd,
-          score: passage.score,
-        })),
+        citations: retrieved.passages.map((passage, index) => toCitation(passage, index)),
       });
 
       const latest = await getConversation(convo.id);
@@ -403,6 +433,28 @@ export default function DocumentChatPage() {
                         </Badge>
                       ))}
                     </div>
+                  ) : null}
+                  {message.citations?.some((citation) => citation.excerpt) ? (
+                    <details className="mt-2 border-t border-[var(--color-line)] pt-2">
+                      <summary className="cursor-pointer text-[0.6875rem] uppercase tracking-wide text-[var(--color-ink-muted)]">
+                        Retrieved evidence ({message.citations.length})
+                      </summary>
+                      <ul className="mt-2 space-y-2">
+                        {message.citations.map((citation) => (
+                          <li key={citation.index} className="text-[0.75rem]">
+                            <p className="font-medium text-[var(--color-ink)]">
+                              [{citation.index}] {citation.documentName} · p.{citation.pageStart}
+                              {citation.pageEnd !== citation.pageStart ? `–${citation.pageEnd}` : ''}
+                            </p>
+                            {citation.excerpt ? (
+                              <p className="mt-0.5 whitespace-pre-wrap text-[var(--color-ink-muted)]">
+                                “{citation.excerpt}”
+                              </p>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
                   ) : null}
                   {message.mode === 'lexical' ? (
                     <p className="mt-1.5 text-[0.6875rem] text-[var(--color-amber)]">

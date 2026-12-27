@@ -2,9 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   cosineSimilarity,
   hashText,
+  isInsufficientEvidence,
   lexicalScore,
   retrieve,
+  WEAK_EVIDENCE_COSINE,
   type ChunkIndexRecord,
+  type RetrievedPassage,
 } from '@/core/ai/rag/retrieval';
 
 // Retrieval's vector path embeds the query; stub it so tests stay deterministic
@@ -105,5 +108,45 @@ describe('retrieve (lexical fallback)', () => {
     ];
     const result = await retrieve({ query: 'alpha', indexes, documentIds: ['doc-b'] });
     expect(result.passages.every((p) => p.documentId === 'doc-b')).toBe(true);
+  });
+});
+
+function passageWithScore(score: number): RetrievedPassage {
+  return {
+    documentId: 'doc-a',
+    documentName: 'doc-a.txt',
+    text: 'passage text',
+    pageStart: 1,
+    pageEnd: 1,
+    score,
+  };
+}
+
+// QA finding D3: a small model handed retrieval noise answers from its
+// pretrained knowledge and dresses the answer up with citation markers. The
+// chat must refuse deterministically when evidence is too weak to ground one.
+describe('isInsufficientEvidence', () => {
+  it('is true when no passages were retrieved, in either mode', () => {
+    expect(isInsufficientEvidence([], 'vector')).toBe(true);
+    expect(isInsufficientEvidence([], 'lexical')).toBe(true);
+  });
+
+  it('gates vector retrieval below the weak-evidence floor', () => {
+    expect(isInsufficientEvidence([passageWithScore(WEAK_EVIDENCE_COSINE - 0.01)], 'vector')).toBe(true);
+    expect(isInsufficientEvidence([passageWithScore(0.02)], 'vector')).toBe(true);
+  });
+
+  it('accepts vector retrieval at or above the floor', () => {
+    expect(isInsufficientEvidence([passageWithScore(WEAK_EVIDENCE_COSINE)], 'vector')).toBe(false);
+    expect(isInsufficientEvidence([passageWithScore(0.42)], 'vector')).toBe(false);
+  });
+
+  it('judges by the best passage (retrieve sorts descending)', () => {
+    expect(isInsufficientEvidence([passageWithScore(0.3), passageWithScore(0.01)], 'vector')).toBe(false);
+    expect(isInsufficientEvidence([passageWithScore(0.1), passageWithScore(0.05)], 'vector')).toBe(true);
+  });
+
+  it('never gates lexical retrieval — term overlap is its relevance signal', () => {
+    expect(isInsufficientEvidence([passageWithScore(0.001)], 'lexical')).toBe(false);
   });
 });

@@ -1,9 +1,30 @@
 {
   "name": "localflow-ai-studio",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
-  "description": "LocalFlow AI Studio - a browser-local AI document workspace.",
+  "license": "MIT",
+  "author": "Ali Ahasan",
+  "description": "LocalFlow AI Studio - a browser-local AI document workspace: summarisation, rewriting and grounded Q&A with no server, no account and no telemetry.",
+  "keywords": [
+    "ai",
+    "llm",
+    "browser",
+    "webgpu",
+    "wasm",
+    "transformers",
+    "onnx",
+    "rag",
+    "privacy",
+    "local-first",
+    "pwa",
+    "react",
+    "vite"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aliahasan399/Frontend-Project-LOCALFLOW-AI-STUDIO.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -13,16 +34,21 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "verify:fixtures": "node scripts/verify-fixtures.mjs",
+    "check:imports": "node scripts/ui-import-check.mjs",
+    "verify:inference": "node scripts/verify-inference.mjs",
+    "benchmark:hardware": "node scripts/hw-benchmark.mjs",
+    "measure:load-times": "node scripts/measure-load-times.mjs",
+    "probe:webgpu": "node scripts/probe-webgpu.mjs",
+    "audit:licenses": "node scripts/license-report.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
     "dexie": "^4.4.7",
-    "dompurify": "^3.5.2",
     "lucide-react": "^1.94.0",
     "mammoth": "^1.13.1",
-    "marked": "^18.4.2",
-    "motion": "^15.0.3",
     "papaparse": "^5.7.2",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",

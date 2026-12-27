@@ -77,19 +77,80 @@ These are real constraints, not marketing:
    ships no inline-event-handler-heavy code and loads no third-party scripts,
    but a strict CSP is a deployment decision.
 
+## Citation integrity (QA finding D3)
+
+Document chat presents answers as grounded in the selected documents, so the
+citation chain is part of the trust model. A manual-QA run exposed a genuine
+weakness and the fix:
+
+- **Finding.** Asked a question the indexed documents cannot answer ("What is
+  the capital of Australia?"), the small model answered correctly from its
+  **pretrained knowledge** and emitted citation markers pointing at unrelated
+  document pages. The markers themselves were app-generated — but they implied
+  grounding that did not exist.
+- **Structural guarantee (already in place).** Citations are never parsed from
+  model output. `src/features/chat/DocumentChatPage.tsx` builds every citation
+  from passages returned by `retrieve()` — document id, name and page metadata
+  come from the indexed chunks, so a model cannot invent a reference that
+  reaches the UI. The retrieved evidence is displayed separately from the
+  generated answer, now including the passage excerpt each citation refers to.
+- **Fix added by the finding.** Retrieval now has a deterministic
+  insufficient-evidence gate (`isInsufficientEvidence` in
+  `src/core/ai/rag/retrieval.ts`): in vector mode, when the best cosine score
+  falls below `WEAK_EVIDENCE_COSINE` (0.15 for all-MiniLM-L6-v2), the app
+  refuses **before invoking the model** instead of feeding it noise. The
+  rejected weak evidence is stored with the refusal, so the decision is
+  auditable rather than magical. Lexical retrieval is not gated (term overlap
+  is its relevance signal, on a different score scale).
+- **Honest residual.** The floor is a heuristic tuned for the catalogue's
+  embedding model; a genuinely relevant-but-unusual phrasing could still fall
+  below it and be refused (a false refusal, never a fabricated one). Model
+  output remains un-fact-checked — limitation 3 above still applies.
+
 ## Dependency posture
 
-The runtime dependency list is short and each entry has a specific job:
+The runtime dependency list is short (11 packages) and each entry has a specific
+job. Three unused dependencies (`marked`, `dompurify`, `motion`) were found in an
+audit and **removed** — less install surface, nothing else changes:
 
-- `@huggingface/transformers` — inference (the only thing that fetches models)
+- `@huggingface/transformers` — inference (the only thing that fetches models;
+  it pulls `sharp` transitively for vision pipelines, Apache-2.0)
 - `pdfjs-dist`, `mammoth`, `papaparse` — parsing, all in the document worker
 - `dexie` — IndexedDB
 - `zod` — boundary validation
-- `react`, `react-dom`, `react-router-dom`, `zustand`, `marked`, `dompurify`,
-  `lucide-react`, `motion` — UI
+- `react`, `react-dom`, `react-router-dom`, `zustand`, `lucide-react` — UI
 
-`dompurify` sanitises any rendered HTML. There is no `eval`, no remote code, and
-no dynamic script injection in the application code.
+There is no `eval`, no remote code, and no dynamic script injection in the
+application code. **The app renders no HTML at all** — no
+`dangerouslySetInnerHTML`, no markup parsing of imported content. Document text
+(extracted from PDF/DOCX/CSV/MD) is handled as inert text end to end; the DOCX
+path converts to raw text specifically so untrusted document content is never
+parsed as markup anywhere in the pipeline.
+
+## Verification record (fresh audit)
+
+Everything below was executed against this repository, not assumed:
+
+| Check | Tool / method | Result |
+| --- | --- | --- |
+| Dependency vulnerabilities | `npm audit` (full tree) | **0 vulnerabilities** |
+| Licences | `scripts/license-report.mjs` over the 76-package production tree | All permissive: MIT ×44, BSD-3 ×11, Apache-2.0 ×8, BSD-2 ×4, ISC ×4, PSF-2.0 ×1, BSD ×1; dual-licensed entries resolve permissively (jszip MIT-or-GPL → MIT, pako MIT-and-Zlib, type-fest MIT-or-CC0) |
+| Secrets in source | regex scan for key/token/password/private-key patterns across tracked files | No findings (only LLM-`token` parameters and PDF `password-protected` error handling — false positives) |
+| Secrets in git history | full-history scan of both commits | No findings |
+| Personal paths / PII in public docs | scan of `README.md` + `docs/` for local paths and names | None |
+| Environment files | repository scan | No `.env*` files exist or are tracked |
+| Third-party assets | `index.html` + CSS review | No external scripts, fonts or CDNs; favicon/manifest/icons are all local |
+| Network behaviour | benchmark network capture (see PERFORMANCE.md) | Model download touches `huggingface.co` + its CDN only; warm runs make **zero** external requests |
+| HTML rendering | code review | No HTML rendering anywhere (see above) |
+
+Model licences: all four catalogue entries are Apache-2.0 (verified against the
+model cards at registry-write time; the model-registry unit test asserts the
+default model's repo id, quantization and licence).
+
+**Scope honesty:** the audit tools covered dependencies, source, git history and
+runtime network behaviour. They could not inspect what a *hosting provider* or
+*browser extension* does on the user's machine — those remain outside the
+app's control, as stated under "Honest limitations".
 
 ## Reporting
 

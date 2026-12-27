@@ -5,6 +5,8 @@ server component: the production build is a bundle of HTML, CSS, JS and Web
 Assembly that runs entirely in the browser. This document describes how the
 pieces fit together and why the boundaries sit where they do.
 
+![Architecture diagram — main thread, document + AI workers, local storage, and the consent-gated network boundary](architecture.svg)
+
 ## The three execution contexts
 
 Everything runs in one of three places, and the boundaries between them are

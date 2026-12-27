@@ -1,0 +1,450 @@
+{
+  "generatedAt": "2026-12-27T14:50:46.684Z",
+  "area": "destructive",
+  "totals": {
+    "pass": 55,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "area": "documents",
+      "name": "TXT import lands in the library",
+      "status": "PASS",
+      "detail": "card + delete control present",
+      "ms": 4263
+    },
+    {
+      "id": "A2",
+      "area": "documents",
+      "name": "PDF import + page-preserving preview",
+      "status": "PASS",
+      "detail": "page markers 1 and 2 rendered",
+      "ms": 3196
+    },
+    {
+      "id": "A3",
+      "area": "documents",
+      "name": "DOCX import + extracted text",
+      "status": "PASS",
+      "detail": "report text visible in workspace",
+      "ms": 2293
+    },
+    {
+      "id": "A4",
+      "area": "documents",
+      "name": "CSV import kept verbatim",
+      "status": "PASS",
+      "detail": "raw CSV row rendered unchanged",
+      "ms": 1766
+    },
+    {
+      "id": "A5",
+      "area": "documents",
+      "name": "Markdown import",
+      "status": "PASS",
+      "detail": "card present",
+      "ms": 642
+    },
+    {
+      "id": "A6",
+      "area": "documents",
+      "name": "Revised TXT imported (for compare)",
+      "status": "PASS",
+      "detail": "card present",
+      "ms": 682
+    },
+    {
+      "id": "A7",
+      "area": "documents",
+      "name": "Invalid PDF rejected with a visible message",
+      "status": "PASS",
+      "detail": "error shown, no library entry",
+      "ms": 784
+    },
+    {
+      "id": "A8",
+      "area": "documents",
+      "name": "Empty file handled with a visible message",
+      "status": "PASS",
+      "detail": "message shown",
+      "ms": 433
+    },
+    {
+      "id": "A9",
+      "area": "documents",
+      "name": "Search filters and clears",
+      "status": "PASS",
+      "detail": "4 matches for 'quarterly', 0 for nonsense",
+      "ms": 849
+    },
+    {
+      "id": "A10",
+      "area": "documents",
+      "name": "Delete flow with confirmation",
+      "status": "PASS",
+      "detail": "sales.csv removed after confirm",
+      "ms": 243
+    },
+    {
+      "id": "A11",
+      "area": "documents",
+      "name": "Documents persist across reload (IndexedDB)",
+      "status": "PASS",
+      "detail": "5 documents persisted",
+      "ms": 476
+    },
+    {
+      "id": "B1",
+      "area": "summarisation",
+      "name": "Executive summary completes with real metrics",
+      "status": "PASS",
+      "detail": "backend=webgpu, 3.64 tok/s, 217s wall",
+      "ms": 217068
+    },
+    {
+      "id": "B2",
+      "area": "summarisation",
+      "name": "Second style is saved alongside the first",
+      "status": "PASS",
+      "detail": "second summary persisted (created 2026-12-27T14:46:51.585Z); pane shows 2 saved; record: {\"backend\":\"webgpu\",\"durationMs\":22241,\"tokensPerSecond\":7.56,\"generatedTokens\":168,\"createdAt\":1798382811585}",
+      "ms": 24234
+    },
+    {
+      "id": "B3",
+      "area": "summarisation",
+      "name": "Custom instructions run",
+      "status": "PASS",
+      "detail": "completed with instruction text (3 summaries saved)",
+      "ms": 42127
+    },
+    {
+      "id": "B4",
+      "area": "summarisation",
+      "name": "Cancel returns the UI to idle without breaking it",
+      "status": "PASS",
+      "detail": "cancelled cleanly, button restored",
+      "ms": 3460
+    },
+    {
+      "id": "B5",
+      "area": "summarisation",
+      "name": "Export downloads a real file",
+      "status": "PASS",
+      "detail": "downloaded quarterly-report-summary.txt",
+      "ms": 129
+    },
+    {
+      "id": "B6",
+      "area": "summarisation",
+      "name": "Chunk + source metadata rendered",
+      "status": "PASS",
+      "detail": "provenance + chunk count present",
+      "ms": 8
+    },
+    {
+      "id": "B7",
+      "area": "summarisation",
+      "name": "Summary editing persists",
+      "status": "PASS",
+      "detail": "edit survives reload (verified in IndexedDB before and after reload)",
+      "ms": 2084
+    },
+    {
+      "id": "C1",
+      "area": "writing-studio",
+      "name": "Empty input is rejected politely",
+      "status": "PASS",
+      "detail": "toast shown",
+      "ms": 520
+    },
+    {
+      "id": "C2",
+      "area": "writing-studio",
+      "name": "Deterministic \"Clean formatting\" needs no model",
+      "status": "PASS",
+      "detail": "whitespace normalised, no model involved",
+      "ms": 195
+    },
+    {
+      "id": "C3",
+      "area": "writing-studio",
+      "name": "AI rewrite streams to completion",
+      "status": "PASS",
+      "detail": "18s wall, 174 chars out — 3.97 s · 6.55 tok/s · Clarity",
+      "ms": 23984
+    },
+    {
+      "id": "C4",
+      "area": "writing-studio",
+      "name": "Drafts are saved automatically",
+      "status": "PASS",
+      "detail": "1 draft(s) in history",
+      "ms": 20
+    },
+    {
+      "id": "C5",
+      "area": "writing-studio",
+      "name": "Output is editable and copyable",
+      "status": "PASS",
+      "detail": "edit applied, copy toast shown",
+      "ms": 181
+    },
+    {
+      "id": "C6",
+      "area": "writing-studio",
+      "name": "Main-thread heap observed around a generation",
+      "status": "PASS",
+      "detail": "main-thread heap 23.0 MB → 7.8 MB (Δ -15.1 MB) during worker-side inference",
+      "ms": 12420
+    },
+    {
+      "id": "D1",
+      "area": "document-chat",
+      "name": "Documents can be selected and indexed",
+      "status": "PASS",
+      "detail": "index marker appeared",
+      "ms": 17562
+    },
+    {
+      "id": "D2",
+      "area": "document-chat",
+      "name": "Grounded question returns an answer with citations",
+      "status": "PASS",
+      "detail": "answered with [n] · p.X citation badges",
+      "ms": 34226
+    },
+    {
+      "id": "D3",
+      "area": "document-chat",
+      "name": "Question without evidence gets the honest refusal",
+      "status": "PASS",
+      "detail": "refusal rendered in 1s",
+      "ms": 1103
+    },
+    {
+      "id": "D4",
+      "area": "document-chat",
+      "name": "Retrieval mode is labelled",
+      "status": "PASS",
+      "detail": "mode badge: semantic",
+      "ms": 19
+    },
+    {
+      "id": "D5",
+      "area": "document-chat",
+      "name": "Conversation history persists",
+      "status": "PASS",
+      "detail": "conversation listed after reload",
+      "ms": 664
+    },
+    {
+      "id": "E1",
+      "area": "compare",
+      "name": "Deterministic diff runs on the two revisions",
+      "status": "PASS",
+      "detail": "stats rendered",
+      "ms": 674
+    },
+    {
+      "id": "E2",
+      "area": "compare",
+      "name": "Added/removed counts are non-zero and content matches",
+      "status": "PASS",
+      "detail": "added=4, removed=4, similarity=97.5%",
+      "ms": 11
+    },
+    {
+      "id": "E3",
+      "area": "compare",
+      "name": "Diff report exports",
+      "status": "PASS",
+      "detail": "downloaded comparison-cee05d-b2256d.md",
+      "ms": 43
+    },
+    {
+      "id": "F1",
+      "area": "meetings",
+      "name": "Deterministic scan works with no model",
+      "status": "PASS",
+      "detail": "heuristic extraction rendered (attempt 1, Decisions 3)",
+      "ms": 562
+    },
+    {
+      "id": "F2",
+      "area": "meetings",
+      "name": "AI extraction completes and reports its engine honestly",
+      "status": "PASS",
+      "detail": "completed via DETERMINISTIC FALLBACK — model output was not parseable; the app fell back and labelled itself honestly (actions=3)",
+      "ms": 48568
+    },
+    {
+      "id": "F3",
+      "area": "meetings",
+      "name": "Owners/deadlines are never invented",
+      "status": "PASS",
+      "detail": "3 owner field(s), all from the source notes or 'not stated'",
+      "ms": 3
+    },
+    {
+      "id": "F4",
+      "area": "meetings",
+      "name": "Meeting exports (Markdown + CSV)",
+      "status": "PASS",
+      "detail": "weekly-sync.md + weekly-sync-actions.csv",
+      "ms": 69
+    },
+    {
+      "id": "G1",
+      "area": "templates",
+      "name": "Ten built-in templates are listed",
+      "status": "PASS",
+      "detail": "10 built-in badges",
+      "ms": 857
+    },
+    {
+      "id": "G2",
+      "area": "templates",
+      "name": "Custom template creation",
+      "status": "PASS",
+      "detail": "template card appears",
+      "ms": 175
+    },
+    {
+      "id": "G3",
+      "area": "templates",
+      "name": "Duplicate creates an editable copy",
+      "status": "PASS",
+      "detail": "copy listed",
+      "ms": 671
+    },
+    {
+      "id": "G4",
+      "area": "templates",
+      "name": "Favourite toggles",
+      "status": "PASS",
+      "detail": "state flipped",
+      "ms": 19
+    },
+    {
+      "id": "G5",
+      "area": "templates",
+      "name": "Built-ins cannot be deleted (info, not error)",
+      "status": "PASS",
+      "detail": "built-in delete attempt showed the protection message",
+      "ms": 111
+    },
+    {
+      "id": "H1",
+      "area": "task-queue",
+      "name": "Index-all workflow runs jobs to completion",
+      "status": "PASS",
+      "detail": "at least one job completed",
+      "ms": 5041
+    },
+    {
+      "id": "H2",
+      "area": "task-queue",
+      "name": "Running job can be cancelled mid-flight",
+      "status": "PASS",
+      "detail": "cancellation honoured, status recorded",
+      "ms": 3250
+    },
+    {
+      "id": "H3",
+      "area": "task-queue",
+      "name": "Queue survives reload",
+      "status": "PASS",
+      "detail": "job list persisted",
+      "ms": 12105
+    },
+    {
+      "id": "H4",
+      "area": "task-queue",
+      "name": "Clear finished removes terminal jobs",
+      "status": "PASS",
+      "detail": "terminal jobs cleared",
+      "ms": 3226
+    },
+    {
+      "id": "I1",
+      "area": "redaction",
+      "name": "Scan finds email, URL and phone",
+      "status": "PASS",
+      "detail": "email + url detected",
+      "ms": 881
+    },
+    {
+      "id": "I2",
+      "area": "redaction",
+      "name": "Custom term redaction",
+      "status": "PASS",
+      "detail": "custom term matched as keyword",
+      "ms": 544
+    },
+    {
+      "id": "I3",
+      "area": "redaction",
+      "name": "Apply redaction honours selection",
+      "status": "PASS",
+      "detail": "placeholders applied: Contact [REDACTED]t [URL] or call [PHONE]",
+      "ms": 41
+    },
+    {
+      "id": "J1",
+      "area": "privacy",
+      "name": "Model manager shows the default model and cache state",
+      "status": "PASS",
+      "detail": "model card + licence rendered",
+      "ms": 397
+    },
+    {
+      "id": "J2",
+      "area": "privacy",
+      "name": "Storage usage is reported from the real API",
+      "status": "PASS",
+      "detail": "estimated usage: 313.8 MB",
+      "ms": 1027
+    },
+    {
+      "id": "J3",
+      "area": "privacy",
+      "name": "Backup export downloads JSON",
+      "status": "PASS",
+      "detail": "downloaded localflow-backup-2026-12-27.json",
+      "ms": 34
+    },
+    {
+      "id": "K1",
+      "area": "destructive",
+      "name": "Cached model files can be purged",
+      "status": "PASS",
+      "detail": "purged; caches now: {\"keys\":3,\"modelEntries\":0}",
+      "ms": 2235
+    },
+    {
+      "id": "K2",
+      "area": "destructive",
+      "name": "Clear-all-data wipes documents and results",
+      "status": "PASS",
+      "detail": "library and summaries empty after clear-all (IndexedDB: {\"documents\":0,\"summaries\":0})",
+      "ms": 3144
+    },
+    {
+      "id": "K3",
+      "area": "destructive",
+      "name": "Empty state renders after the wipe",
+      "status": "PASS",
+      "detail": "empty state shown",
+      "ms": 17
+    },
+    {
+      "id": "K4",
+      "area": "destructive",
+      "name": "No uncaught page errors during the whole run",
+      "status": "PASS",
+      "detail": "zero pageerrors",
+      "ms": 0
+    }
+  ]
+}

@@ -194,28 +194,13 @@ async function extractDocx(
 
   const mammoth = await import('mammoth/mammoth.browser.js');
   const buffer = await file.arrayBuffer();
-  const result = await mammoth.convertToHtml({ arrayBuffer: buffer });
 
-  // Convert the semantic HTML Mammoth produces into plain text. We never keep
-  // the HTML: imported HTML is untrusted and rendering it is unnecessary here.
-  const container = new DOMParser().parseFromString(result.value, 'text/html');
-  const blocks: string[] = [];
-
-  for (const element of Array.from(
-    container.body.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,td,th'),
-  )) {
-    const text = element.textContent?.trim();
-    if (!text) continue;
-    const tag = element.tagName.toLowerCase();
-
-    if (tag.startsWith('h')) {
-      blocks.push(`${'#'.repeat(Number(tag[1]) || 1)} ${text}`);
-    } else if (tag === 'li') {
-      blocks.push(`- ${text}`);
-    } else {
-      blocks.push(text);
-    }
-  }
+  // extractRawText, not convertToHtml: dedicated workers have no DOMParser, so
+  // turning Mammoth's HTML into text inside the worker would throw. Raw text
+  // also keeps untrusted document content as inert text end to end — it is
+  // never parsed as markup anywhere in the pipeline.
+  const result = await mammoth.extractRawText({ arrayBuffer: buffer });
+  const text = result.value.trim();
 
   const warnings: ExtractionWarning[] = [];
   if (result.messages.length > 0) {
@@ -225,7 +210,7 @@ async function extractDocx(
     });
   }
 
-  return { pages: [{ number: 1, text: blocks.join('\n\n'), empty: blocks.length === 0 }], warnings };
+  return { pages: [{ number: 1, text, empty: !text }], warnings };
 }
 
 /* ------------------------------------------------------------------- plain text */

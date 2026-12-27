@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" font-family="Inter, ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#454845"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a6100"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="820" fill="#f7f5f0"/>
+
+  <!-- Title -->
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#191b1a">LocalFlow AI Studio — architecture</text>
+  <text x="40" y="70" font-size="12.5" fill="#666963">A static, browser-only app. Three execution contexts; one deliberate network boundary.</text>
+
+  <!-- ============ MAIN THREAD ============ -->
+  <rect x="40" y="90" width="860" height="140" rx="12" fill="#fffefb" stroke="#e0dcd2"/>
+  <text x="60" y="120" font-size="15" font-weight="600" fill="#191b1a">Main thread — React 19 UI</text>
+  <text x="880" y="120" font-size="11" fill="#666963" text-anchor="end">never parses PDFs · never runs the model</text>
+
+  <rect x="60" y="138" width="260" height="72" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="76" y="164" font-size="12" font-weight="600" fill="#191b1a">Feature screens</text>
+  <text x="76" y="182" font-size="10.5" fill="#666963">lazy-loaded routes · per-route</text>
+  <text x="76" y="196" font-size="10.5" fill="#666963">error boundaries</text>
+
+  <rect x="340" y="138" width="260" height="72" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="356" y="164" font-size="12" font-weight="600" fill="#191b1a">App shell</text>
+  <text x="356" y="182" font-size="10.5" fill="#666963">sidebar · command palette · toasts</text>
+  <text x="356" y="196" font-size="10.5" fill="#666963">offline badge · theme</text>
+
+  <rect x="620" y="138" width="260" height="72" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="636" y="164" font-size="12" font-weight="600" fill="#191b1a">Stores (Zustand)</text>
+  <text x="636" y="182" font-size="10.5" fill="#666963">consent · model runtime · preferences</text>
+  <text x="636" y="196" font-size="10.5" fill="#666963">core logic is React-free + unit-tested</text>
+
+  <!-- ============ WORKERS ============ -->
+  <!-- main <-> document worker -->
+  <line x1="350" y1="230" x2="350" y2="290" stroke="#454845" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <!-- main <-> AI worker -->
+  <line x1="720" y1="230" x2="720" y2="290" stroke="#454845" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="535" y="264" font-size="11" fill="#666963" text-anchor="middle">typed postMessage protocol — request ids, terminal types, crash recovery</text>
+
+  <rect x="180" y="290" width="340" height="160" rx="12" fill="#fffefb" stroke="#e0dcd2"/>
+  <text x="200" y="318" font-size="15" font-weight="600" fill="#191b1a">Document worker</text>
+  <rect x="200" y="332" width="140" height="52" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="212" y="353" font-size="11.5" font-weight="600" fill="#191b1a">PDF.js 6</text>
+  <text x="212" y="370" font-size="10" fill="#666963">page-preserving text</text>
+  <rect x="360" y="332" width="140" height="52" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="372" y="353" font-size="11.5" font-weight="600" fill="#191b1a">Mammoth</text>
+  <text x="372" y="370" font-size="10" fill="#666963">DOCX → raw text (no DOM)</text>
+  <rect x="200" y="392" width="140" height="52" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="212" y="413" font-size="11.5" font-weight="600" fill="#191b1a">PapaParse</text>
+  <text x="212" y="430" font-size="10" fill="#666963">CSV kept verbatim</text>
+  <rect x="360" y="392" width="140" height="52" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="372" y="413" font-size="11.5" font-weight="600" fill="#191b1a">Normalisation</text>
+  <text x="372" y="430" font-size="10" fill="#666963">warnings, never silence</text>
+
+  <rect x="560" y="290" width="320" height="160" rx="12" fill="#fffefb" stroke="#e0dcd2"/>
+  <text x="580" y="318" font-size="15" font-weight="600" fill="#191b1a">AI worker</text>
+  <rect x="580" y="332" width="140" height="52" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="592" y="353" font-size="11.5" font-weight="600" fill="#191b1a">Transformers.js</text>
+  <text x="592" y="370" font-size="10" fill="#666963">ONNX Runtime web</text>
+  <rect x="730" y="332" width="140" height="52" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="742" y="353" font-size="11.5" font-weight="600" fill="#191b1a">WebGPU → WASM</text>
+  <text x="742" y="370" font-size="10" fill="#666963">adapter-probed, reported</text>
+  <rect x="580" y="392" width="140" height="52" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="592" y="413" font-size="11.5" font-weight="600" fill="#191b1a">One model</text>
+  <text x="592" y="430" font-size="10" fill="#666963">loaded at a time, by design</text>
+  <rect x="730" y="392" width="140" height="52" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="742" y="413" font-size="11.5" font-weight="600" fill="#191b1a">Streaming</text>
+  <text x="742" y="430" font-size="10" fill="#666963">cancel · token counts</text>
+
+  <!-- ============ NETWORK (consent-gated) ============ -->
+  <rect x="980" y="290" width="220" height="160" rx="12" fill="#f7eed8" stroke="#8a6100" stroke-dasharray="6 4"/>
+  <text x="1000" y="318" font-size="14" font-weight="600" fill="#8a6100">huggingface.co + CDN</text>
+  <rect x="1000" y="332" width="180" height="52" rx="8" fill="#fffefb" stroke="#e0dcd2"/>
+  <text x="1012" y="353" font-size="11.5" font-weight="600" fill="#191b1a">model weights only</text>
+  <text x="1012" y="370" font-size="10" fill="#666963">never documents, never prompts</text>
+  <text x="1000" y="412" font-size="10.5" fill="#8a6100">the only outbound request class</text>
+  <text x="1000" y="428" font-size="10.5" fill="#8a6100">in the whole application</text>
+
+  <line x1="880" y1="370" x2="980" y2="370" stroke="#8a6100" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowAmber)"/>
+  <text x="930" y="358" font-size="10" fill="#8a6100" text-anchor="middle">consent-gated</text>
+
+  <!-- ============ STORAGE ============ -->
+  <!-- corridor arrow: main -> IndexedDB -->
+  <line x1="110" y1="230" x2="110" y2="560" stroke="#454845" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="98" y="400" font-size="10.5" fill="#666963" text-anchor="middle" transform="rotate(-90 98 400)">repository reads / writes (Zod-validated)</text>
+
+  <!-- AI worker -> Cache API elbow -->
+  <polyline points="720,450 720,505 550,505 550,560" fill="none" stroke="#454845" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="635" y="497" font-size="10.5" fill="#666963" text-anchor="middle">weights download + cache</text>
+
+  <rect x="40" y="560" width="520" height="140" rx="12" fill="#fffefb" stroke="#e0dcd2"/>
+  <text x="60" y="590" font-size="15" font-weight="600" fill="#191b1a">IndexedDB (Dexie — explicit, versioned schema)</text>
+  <rect x="60" y="606" width="480" height="72" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="76" y="632" font-size="11.5" fill="#191b1a">documents · summaries · chats · meetings</text>
+  <text x="76" y="652" font-size="11.5" fill="#191b1a">templates · drafts · jobs · RAG indexes</text>
+  <text x="76" y="670" font-size="10" fill="#666963">all user content lives here — and nowhere else</text>
+
+  <rect x="600" y="560" width="220" height="140" rx="12" fill="#fffefb" stroke="#e0dcd2"/>
+  <text x="620" y="590" font-size="15" font-weight="600" fill="#191b1a">Cache API</text>
+  <rect x="620" y="606" width="180" height="72" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="636" y="632" font-size="11" fill="#191b1a">model weights, managed by</text>
+  <text x="636" y="649" font-size="11" fill="#191b1a">the runtime — inspectable</text>
+  <text x="636" y="666" font-size="11" fill="#191b1a">and purgeable in-app</text>
+
+  <rect x="860" y="560" width="340" height="140" rx="12" fill="#fffefb" stroke="#e0dcd2"/>
+  <text x="880" y="590" font-size="15" font-weight="600" fill="#191b1a">localStorage (tiny primitives only)</text>
+  <rect x="880" y="606" width="300" height="72" rx="8" fill="#f7f5f0" stroke="#e0dcd2"/>
+  <text x="896" y="632" font-size="11.5" fill="#191b1a">theme · preferences</text>
+  <text x="896" y="652" font-size="11.5" fill="#191b1a">consent records (per model, per terms edition)</text>
+  <text x="896" y="670" font-size="10" fill="#666963">revocable from the Model Manager</text>
+
+  <!-- Legend -->
+  <line x1="40" y1="722" x2="80" y2="722" stroke="#454845" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="90" y="726" font-size="11" fill="#666963">in-process messaging / data flow</text>
+  <line x1="320" y1="722" x2="360" y2="722" stroke="#8a6100" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowAmber)"/>
+  <text x="370" y="726" font-size="11" fill="#666963">network — only after an explicit consent click</text>
+
+  <!-- Privacy banner -->
+  <rect x="40" y="744" width="1160" height="52" rx="10" fill="#e3efe9" stroke="#1d5c4a"/>
+  <text x="60" y="766" font-size="12.5" font-weight="600" fill="#144436">Privacy boundary — structural, not policy.</text>
+  <text x="60" y="784" font-size="11.5" fill="#144436">Document text, prompts, embeddings and outputs never leave the device. There is no backend that could receive them.</text>
+</svg>

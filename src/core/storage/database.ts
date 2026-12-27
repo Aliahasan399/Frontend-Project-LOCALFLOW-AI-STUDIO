@@ -22,12 +22,20 @@ export interface ChatMessageRecord {
   role: 'user' | 'assistant';
   content: string;
   createdAt: number;
+  /**
+   * Citations always originate from the app's retrieval pipeline — never from
+   * parsing model output — so a model cannot invent a page number that shows
+   * up here. `documentId` and `excerpt` are additive fields; older records
+   * simply lack them and render without the excerpt.
+   */
   citations?: Array<{
     index: number;
+    documentId?: string;
     documentName: string;
     pageStart: number;
     pageEnd: number;
     score: number;
+    excerpt?: string;
   }>;
   mode?: 'vector' | 'lexical';
 }

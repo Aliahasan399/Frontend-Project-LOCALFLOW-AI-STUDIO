@@ -1,0 +1,17 @@
+Quarterly Business Review — Q3 2026. This document summarises the performance of the company across revenue, retention, support operations and enterprise pipeline for the third quarter.
+
+Revenue grew 16 percent quarter over quarter, driven primarily by the mid-market segment. New bookings totalled 3.2 million dollars, of which 2.1 million came from expansions of existing accounts. The average contract value rose from 11,400 dollars to 12,900 dollars.
+
+Retention remained strong. Net revenue retention was 108 percent, and gross logo retention was 94 percent. Churn concentrated in the starter tier, where 31 accounts cancelled citing budget constraints rather than product issues.
+
+Support volume rose faster than headcount. Ticket volume increased 22 percent while the support team grew 6 percent. Median first-response time slipped from 3.1 hours to 4.4 hours, and two enterprise escalations breached the contractual response window.
+
+Two enterprise renewals slipped into the next period. Meridian Group moved its renewal decision to October and Northwind Systems requested a security review before committing. Both accounts remain active and no data has been offboarded.
+
+The engineering organisation shipped the scheduled items: the new export pipeline, the SSO hardening work and the migration to the new billing provider. Two planned items — the audit log API and the usage-based pricing engine — were deferred to Q4.
+
+Headcount ended the quarter at 152 people, up from 139. The open roles are four engineers, two support specialists and one enterprise account executive. Hiring plan for Q4 assumes no additional requisitions beyond the approved list.
+
+Risks. The support backlog is the largest operational risk going into Q4. The Meridian renewal is the largest revenue risk. A third risk is the pending migration of the analytics warehouse, which is now scheduled for November 1.
+
+Recommendations. Approve two contract support specialists for October, fast-track the audit log API because three enterprise deals depend on it, and hold the warehouse migration date only if the support backlog is cleared first.

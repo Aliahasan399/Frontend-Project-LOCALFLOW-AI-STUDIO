@@ -1,0 +1,278 @@
+{
+  "generatedAt": "2026-12-22T13:24:22.787Z",
+  "machine": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 12,
+    "deviceMemoryGb": 16
+  },
+  "gpu": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "secureContext": true,
+    "gpuApiExposed": true,
+    "hardwareConcurrency": 12,
+    "deviceMemoryGb": 16,
+    "adapter": {
+      "available": true,
+      "isFallbackAdapter": null,
+      "vendor": "intel",
+      "architecture": "gen-12lp",
+      "device": "",
+      "description": ""
+    },
+    "heapAvailable": true
+  },
+  "extraction": {
+    "quarterly-report.txt": {
+      "ms": 1561,
+      "appReported": null
+    },
+    "quarterly-report.pdf": {
+      "ms": 187,
+      "appReported": null
+    },
+    "quarterly-report.docx": {
+      "ms": 2375,
+      "appReported": "quarterly-report.docx · 327 words in 1.5 s"
+    },
+    "sales.csv": {
+      "ms": 70,
+      "appReported": null
+    },
+    "meeting-notes.md": {
+      "ms": 67,
+      "appReported": null
+    }
+  },
+  "edgeCases": {
+    "invalidPdf": "handled: an error message was shown",
+    "emptyTxt": "handled: an explanatory message was shown"
+  },
+  "webgpuSession": {
+    "label": "webgpu",
+    "channel": "chrome",
+    "profileDir": ".hw-profile",
+    "gpuStubbed": false,
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "secureContext": true,
+      "gpuApiExposed": true,
+      "hardwareConcurrency": 12,
+      "deviceMemoryGb": 16,
+      "adapter": {
+        "available": true,
+        "isFallbackAdapter": null,
+        "vendor": "intel",
+        "architecture": "gen-12lp",
+        "device": "",
+        "description": ""
+      },
+      "heapAvailable": true
+    },
+    "cold": {
+      "wallMs": 131356,
+      "tokensPerSecond": 7.21,
+      "metricsText": "4.86 s · 7.21 tok/s · Clarity",
+      "outputChars": 223,
+      "outputPreview": "\"The quarterly revenue increased by 14%, primarily due to improved retention in the mid-market segment. The support volume also grew at a faster rate than headc",
+      "durationText": "4.86 s",
+      "loadMs": null,
+      "heapAfterMB": 8.6,
+      "heapBeforeMB": 2.7
+    },
+    "warmTrials": [
+      {
+        "wallMs": 15790,
+        "tokensPerSecond": 4.9,
+        "metricsText": "5.31 s · 4.9 tok/s · Clarity",
+        "outputChars": 172,
+        "outputPreview": "\"The quarterly revenue increased by 14% due to better performance in the mid-market segment. The number of support volumes also rose, while two renewal processe",
+        "durationText": "5.31 s",
+        "loadMs": null
+      },
+      {
+        "wallMs": 20826,
+        "tokensPerSecond": 4.58,
+        "metricsText": "7.86 s · 4.58 tok/s · Clarity",
+        "outputChars": 242,
+        "outputPreview": "\"The quarterly revenue increased by 14%, primarily due to improved retention in the mid-market segment. The support volume also expanded at a faster rate than h",
+        "durationText": "7.86 s",
+        "loadMs": null
+      }
+    ],
+    "summarisation": [
+      {
+        "format": "txt",
+        "trial": 1,
+        "style": "executive",
+        "backend": "webgpu",
+        "durationMs": 69341,
+        "tokensPerSecond": 5.64,
+        "generatedTokens": 328,
+        "chunkCount": 1,
+        "textLength": 991,
+        "createdAt": 1797946997583
+      },
+      {
+        "format": "txt",
+        "trial": 2,
+        "style": "executive",
+        "backend": "webgpu",
+        "durationMs": 39705,
+        "tokensPerSecond": 8.88,
+        "generatedTokens": 352,
+        "chunkCount": 1,
+        "textLength": 1187,
+        "createdAt": 1797947039121
+      },
+      {
+        "format": "pdf",
+        "trial": 1,
+        "style": "executive",
+        "backend": "webgpu",
+        "durationMs": 48792,
+        "tokensPerSecond": 8.78,
+        "generatedTokens": 357,
+        "chunkCount": 1,
+        "textLength": 1230,
+        "createdAt": 1797947089793
+      }
+    ],
+    "extraction": {
+      "quarterly-report.txt": {
+        "ms": 1561,
+        "appReported": null
+      },
+      "quarterly-report.pdf": {
+        "ms": 187,
+        "appReported": null
+      },
+      "quarterly-report.docx": {
+        "ms": 2375,
+        "appReported": "quarterly-report.docx · 327 words in 1.5 s"
+      },
+      "sales.csv": {
+        "ms": 70,
+        "appReported": null
+      },
+      "meeting-notes.md": {
+        "ms": 67,
+        "appReported": null
+      }
+    },
+    "edgeCases": {
+      "invalidPdf": "handled: an error message was shown",
+      "emptyTxt": "handled: an explanatory message was shown"
+    },
+    "mainThread": {
+      "idle": {
+        "frames": 239,
+        "meanMs": 1011.68,
+        "maxMs": 1014.6
+      },
+      "duringInference": {
+        "frames": 599,
+        "meanMs": 1011.94,
+        "maxMs": 1015
+      }
+    },
+    "memory": {},
+    "errors": []
+  },
+  "wasmSession": {
+    "label": "wasm",
+    "channel": "chrome",
+    "profileDir": ".hw-profile-wasm",
+    "gpuStubbed": true,
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "secureContext": true,
+      "gpuApiExposed": false,
+      "hardwareConcurrency": 12,
+      "deviceMemoryGb": 16,
+      "adapter": null,
+      "heapAvailable": true
+    },
+    "cold": {
+      "wallMs": 260423,
+      "tokensPerSecond": 0.26,
+      "metricsText": "2m 12s · 0.26 tok/s · Clarity",
+      "outputChars": 230,
+      "outputPreview": "\"The quarterly revenue increased by 14 percent, primarily due to improved retention in the mid-market segment. The support volume also expanded at a faster rate",
+      "durationText": "2m 12s",
+      "loadMs": null,
+      "heapAfterMB": 8.6,
+      "heapBeforeMB": 3.3
+    },
+    "warmTrials": [
+      {
+        "wallMs": 177000,
+        "tokensPerSecond": 0.22,
+        "metricsText": "2m 50s · 0.22 tok/s · Clarity",
+        "outputChars": 240,
+        "outputPreview": "\"The quarterly revenue increased by 14%, primarily due to improved retention of customers in the mid-market segment. The support volume also expanded at a faste",
+        "durationText": "2m 50s",
+        "loadMs": null
+      },
+      {
+        "wallMs": 129901,
+        "tokensPerSecond": 0.27,
+        "metricsText": "2m 0s · 0.27 tok/s · Clarity",
+        "outputChars": 220,
+        "outputPreview": "\"The quarterly revenue increased by 14%, primarily due to improved retention in the mid-market segment. The number of support volumes rose faster than headcount",
+        "durationText": "2m 0s",
+        "loadMs": null
+      }
+    ],
+    "summarisation": [],
+    "extraction": {
+      "quarterly-report.txt": {
+        "ms": 49,
+        "appReported": null
+      },
+      "quarterly-report.pdf": {
+        "ms": 28,
+        "appReported": null
+      },
+      "quarterly-report.docx": {
+        "ms": 807,
+        "appReported": "quarterly-report.docx · 327 words in 0.2 s"
+      },
+      "sales.csv": {
+        "ms": 23,
+        "appReported": null
+      },
+      "meeting-notes.md": {
+        "ms": 25,
+        "appReported": null
+      }
+    },
+    "edgeCases": {
+      "invalidPdf": "handled: an error message was shown",
+      "emptyTxt": "handled: an explanatory message was shown"
+    },
+    "mainThread": {
+      "idle": {
+        "frames": 239,
+        "meanMs": 1011.85,
+        "maxMs": 1121.8
+      },
+      "duringInference": {
+        "frames": 599,
+        "meanMs": 1012.01,
+        "maxMs": 1016.2
+      }
+    },
+    "memory": {},
+    "errors": [
+      "TimeoutError: locator.waitFor: Timeout 1200000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Generated locally by').first() to be visible\u001b[22m\n"
+    ]
+  },
+  "pwa": {
+    "manifestStatus": 200,
+    "serviceWorkerStatus": 200,
+    "serviceWorkerRegistered": true,
+    "offlineShellLoads": true,
+    "offlineInferenceWorks": true
+  },
+  "notes": []
+}

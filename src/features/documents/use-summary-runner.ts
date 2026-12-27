@@ -42,6 +42,7 @@ export function useSummaryRunner({
   const [error, setError] = useState<string | null>(null);
   const [pendingConsent, setPendingConsent] = useState<ConsentRequest | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const runningRef = useRef(false);
 
   // Keep the latest callback without making it a dependency of `run`.
   const completeRef = useRef(onComplete);
@@ -58,6 +59,13 @@ export function useSummaryRunner({
 
   const run = useCallback(async () => {
     if (!document) return;
+    // Structural single-run invariant: the button's disabled attribute is
+    // markup timing — two start() calls inside one tick (before React commits
+    // `running`) would otherwise run the pipeline twice and persist two
+    // records. The ref makes "one run at a time" true regardless of render
+    // scheduling.
+    if (runningRef.current) return;
+    runningRef.current = true;
 
     setRunning(true);
     setError(null);
@@ -106,6 +114,7 @@ export function useSummaryRunner({
         setError(caught instanceof Error ? caught.message : 'Summarisation failed.');
       }
     } finally {
+      runningRef.current = false;
       setRunning(false);
       setProgress(null);
       abortRef.current = null;

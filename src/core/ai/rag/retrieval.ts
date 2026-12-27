@@ -174,6 +174,33 @@ export interface RetrieveOptions {
   documentIds?: string[];
 }
 
+/**
+ * Minimum relevance for vector retrieval. With all-MiniLM-L6-v2 the cosine
+ * scores of genuinely unrelated text sit around 0.0–0.1, while topically
+ * related passages typically land above 0.25. Below this floor the returned
+ * "evidence" is noise — asking the model to answer from it is how pretrained
+ * knowledge gets dressed up as document grounding. The chat refuses
+ * deterministically instead (QA finding D3).
+ */
+export const WEAK_EVIDENCE_COSINE = 0.15;
+
+/**
+ * True when retrieval produced nothing usable for grounding an answer:
+ * - no passages at all (lexical mode already filters zero-overlap chunks out,
+ *   so an empty list is itself the signal),
+ * - or vector mode whose best cosine score is below the weak-evidence floor.
+ *
+ * Lexical mode is never gated: a term overlap is a reasonable relevance
+ * signal, and its scores live on a different scale.
+ */
+export function isInsufficientEvidence(passages: RetrievedPassage[], mode: RetrievalMode): boolean {
+  if (!passages.length) return true;
+  if (mode !== 'vector') return false;
+  // retrieve() sorts by score descending, so the first passage is the best.
+  const best = passages[0]?.score ?? 0;
+  return best < WEAK_EVIDENCE_COSINE;
+}
+
 export interface RetrieveResult {
   passages: RetrievedPassage[];
   mode: RetrievalMode;

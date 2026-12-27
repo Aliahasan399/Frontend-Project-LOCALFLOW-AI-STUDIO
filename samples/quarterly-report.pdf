@@ -1,0 +1,85 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1434 >>
+stream
+BT
+/F1 10.5 Tf
+15 TL
+56 742 Td
+(Quarterly Business Review  Q3 2026. This document summarises the performance of the company) Tj T*
+(across revenue, retention, support operations and enterprise pipeline for the third quarter.) Tj T*
+T*
+(Revenue grew 14 percent quarter over quarter, driven primarily by the mid-market segment.) Tj T*
+(New bookings totalled 3.2 million dollars, of which 2.1 million came from expansions of) Tj T*
+(existing accounts. The average contract value rose from 11,400 dollars to 12,900 dollars.) Tj T*
+T*
+(Retention remained strong. Net revenue retention was 112 percent, and gross logo retention) Tj T*
+(was 94 percent. Churn concentrated in the starter tier, where 31 accounts cancelled citing) Tj T*
+(budget constraints rather than product issues.) Tj T*
+T*
+(Support volume rose faster than headcount. Ticket volume increased 22 percent while the) Tj T*
+(support team grew 6 percent. Median first-response time slipped from 3.1 hours to 4.4 hours,) Tj T*
+(and two enterprise escalations breached the contractual response window.) Tj T*
+T*
+(Two enterprise renewals slipped into the next period. Meridian Group moved its renewal) Tj T*
+(decision to October and Northwind Systems requested a security review before committing.) Tj T*
+(Both accounts remain active and no data has been offboarded.) Tj T*
+T*
+(The engineering organisation shipped the scheduled items: the new export pipeline, the SSO) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 981 >>
+stream
+BT
+/F1 10.5 Tf
+15 TL
+56 742 Td
+(hardening work and the migration to the new billing provider. Two planned items  the audit) Tj T*
+(log API and the usage-based pricing engine  were deferred to Q4.) Tj T*
+T*
+(Headcount ended the quarter at 148 people, up from 139. The open roles are four engineers,) Tj T*
+(two support specialists and one enterprise account executive. Hiring plan for Q4 assumes no) Tj T*
+(additional requisitions beyond the approved list.) Tj T*
+T*
+(Risks. The support backlog is the largest operational risk going into Q4. The Meridian) Tj T*
+(renewal is the largest revenue risk. A third risk is the pending migration of the analytics) Tj T*
+(warehouse, which is now scheduled for November 15.) Tj T*
+T*
+(Recommendations. Approve two contract support specialists for October, fast-track the audit) Tj T*
+(log API because three enterprise deals depend on it, and hold the warehouse migration date) Tj T*
+(only if the support backlog is cleared first.) Tj T*
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000344 00000 n 
+0000001829 00000 n 
+0000001955 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2986
+%%EOF

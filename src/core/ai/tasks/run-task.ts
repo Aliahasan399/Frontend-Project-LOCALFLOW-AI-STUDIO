@@ -8,6 +8,7 @@
 import type { AiBackend } from '@/core/types';
 import type { ChatMessage } from '@/workers/workers.protocol';
 import { countTokens, generateText, loadModel, type LoadProgress } from '@/core/ai/inference/client';
+import { useModelRuntime } from '@/stores/model-runtime';
 
 export interface LocalTaskOptions {
   modelId: string;
@@ -52,6 +53,11 @@ export async function runLocalTask(options: LocalTaskOptions): Promise<LocalTask
   if (!options.modelAlreadyLoaded) {
     const loaded = await loadModel(modelId, backend, options.onModelLoad);
     backend = loaded.backend;
+    // Every load path must leave the runtime store truthful — not just the
+    // consent-dialog one. Without this, Diagnostics reports "None loaded"
+    // after a successful run and the ready-check can never short-circuit.
+    // (core→store direction has precedent in core/jobs/queue.ts.)
+    useModelRuntime.getState().markReady(loaded.backend, loaded.durationMs);
   }
 
   if (signal.aborted) throw new TaskCancelledError();
