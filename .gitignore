@@ -25,8 +25,9 @@ Thumbs.db
 npm-debug.log*
 *.log
 
-# Local model cache kept outside the repo
-models/
+# Local model cache kept outside the repo (root only — never match source dirs
+# such as src/features/models/)
+/models/
 
 # Persistent browser profiles used by the verification/benchmark scripts (they
 # cache the downloaded model so re-runs are fast). Never commit these.
