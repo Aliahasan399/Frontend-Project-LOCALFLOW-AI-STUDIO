@@ -15,9 +15,16 @@ const VERSION = 'v1';
 const SHELL_CACHE = `localflow-shell-${VERSION}`;
 const ASSET_CACHE = `localflow-assets-${VERSION}`;
 
+// Derive every shell URL from the service worker's own scope so precaching and
+// offline navigation work both at '/' and on a sub-path host such as GitHub
+// Pages (/Frontend-Project-LOCALFLOW-AI-STUDIO/).
+const BASE = new URL('./', self.registration.scope);
+const absolute = (path) => new URL(path, BASE).href;
+const SHELL_KEY = absolute('index.html');
+
 // The smallest set of files that lets the shell boot even before any hashed
 // asset has been cached. A single missing file must never block installation.
-const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icons/favicon.svg'];
+const SHELL_URLS = ['', 'index.html', 'manifest.webmanifest', 'icons/favicon.svg'].map(absolute);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -72,12 +79,12 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           const copy = response.clone();
           event.waitUntil(
-            caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy)),
+            caches.open(SHELL_CACHE).then((cache) => cache.put(SHELL_KEY, copy)),
           );
           return response;
         })
         .catch(() =>
-          caches.match('/index.html').then((cached) => cached ?? Response.error()),
+          caches.match(SHELL_KEY).then((cached) => cached ?? Response.error()),
         ),
     );
     return;

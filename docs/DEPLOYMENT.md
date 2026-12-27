@@ -101,11 +101,21 @@ jobs:
 
 - **HTTPS only** — Pages is HTTPS, which the app requires for the Cache API,
   service workers and WebGPU probes.
-- **Service worker scope** — registration is base-aware (`import.meta.env.BASE_URL`),
-  so the worker controls `/<repo>/` and below.
-- **Manifest `start_url`** — the static manifest points at `/`. On a sub-path
-  deploy the app still loads and works; the installed shortcut may need the
-  full URL. Root-domain deploys (Option A, or a custom domain) avoid this.
+- **Service worker scope & precache** — registration is base-aware
+  (`import.meta.env.BASE_URL`), and `public/sw.js` derives its shell URLs from
+  `self.registration.scope`, so install precaching and offline navigation work
+  on `/<repo>/` as well as at root.
+- **Manifest `start_url`, `id`, `scope` and icons** — the build rewrites
+  root-relative manifest paths using the configured Vite `base`
+  (`baseAwareManifest` plugin in `vite.config.ts`), so an installed shortcut
+  opens the deployed sub-path rather than the domain root. Root-domain deploys
+  keep `/` unchanged.
+- **React Router `basename`** — `<BrowserRouter>` uses `import.meta.env.BASE_URL`,
+  so nested routes match on both root and sub-path deploys.
+- **Automated deployment** — this repository includes
+  `.github/workflows/deploy-pages.yml`, which builds with the Pages base path,
+  creates `dist/404.html` from `dist/index.html`, and deploys via
+  `actions/deploy-pages@v4` on every push to `main` (or manual dispatch).
 - **First-run model download** needs internet; after consent, everything is
   local (see SECURITY.md).
 
