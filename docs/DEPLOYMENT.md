@@ -138,6 +138,23 @@ Serve `dist/` with a rewrite of unknown paths to `/index.html`:
 - **No environment variables.** Nothing is read from the environment at build
   or run time.
 
+## Published deployment record (v1.0.0)
+
+- **Live URL:** https://aliahasan399.github.io/Frontend-Project-LOCALFLOW-AI-STUDIO/
+- **Pages source:** GitHub Actions (`build_type: workflow`), HTTPS enforced.
+- **Workflow:** `.github/workflows/deploy-pages.yml` (`Deploy to GitHub Pages`).
+- **Successful deployment run:** `52130586183` on commit `4c9dce2`
+  (`build` ✓, `deploy` ✓). The v1.0.0 release tag remains on `f7098a0`;
+  `e23821a` and `4c9dce2` are deployment-only follow-ups (base-aware PWA and
+  the `.gitignore` fix caught by Linux CI).
+- **Build command used:** `npm run build -- --base=/Frontend-Project-LOCALFLOW-AI-STUDIO/`
+  plus `dist/index.html` copied to `dist/404.html` for SPA fallback.
+- **Sub-path PWA handling:** Vite rewrites `index.html` asset URLs; the
+  `baseAwareManifest` plugin rewrites `manifest.webmanifest` `id`,
+  `start_url`, `scope` and icons; `public/sw.js` derives its shell URLs from
+  `self.registration.scope`; `<BrowserRouter basename={import.meta.env.BASE_URL}>`
+  matches nested routes on the sub-path.
+
 ## Post-deploy smoke test
 
 1. Open the site → landing page renders.

@@ -9,9 +9,15 @@ There is no backend, no account, no API key and no telemetry. The only outbound
 requests the application can make are for **model weights you explicitly choose
 to download** from Hugging Face, and the static app assets on a first visit.
 
-> **Status:** feature-complete vertical product. Every screen below is real and
-> wired; nothing is a "coming soon" placeholder. The honest limitations are
-> listed at the bottom of this file and in [`docs/SECURITY.md`](docs/SECURITY.md).
+> **Status:** released as **v1.0.0** · feature-complete vertical product. Every
+> screen below is real and wired; nothing is a "coming soon" placeholder. The
+> honest limitations are listed at the bottom of this file and in
+> [`docs/SECURITY.md`](docs/SECURITY.md).
+
+- **Live demo:** https://aliahasan399.github.io/Frontend-Project-LOCALFLOW-AI-STUDIO/
+  (deployed with GitHub Pages via `.github/workflows/deploy-pages.yml`)
+- **Repository:** https://github.com/Aliahasan399/Frontend-Project-LOCALFLOW-AI-STUDIO
+- **Release:** [v1.0.0](https://github.com/Aliahasan399/Frontend-Project-LOCALFLOW-AI-STUDIO/releases/tag/v1.0.0)
 
 ## Screens
 

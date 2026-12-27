@@ -248,6 +248,30 @@ Fixes arising from QA:
   theme-control targeting, self-diagnosing failure captures, page-error dump at
   run end, screenshot captured before the (crash-prone) export step.
 
+## Phase 9–10 — Publication and GitHub Pages deployment (authorized)
+
+With explicit owner authorization:
+
+- Pushed `main` to `Aliahasan399/Frontend-Project-LOCALFLOW-AI-STUDIO` at
+  `f7098a0` (clean pre-publish checks: typecheck/lint/111 unit tests/build green,
+  0 secrets in HEAD or history, empty remote → no divergence).
+- Created annotated tag `v1.0.0` and GitHub release
+  [`v1.0.0`](https://github.com/Aliahasan399/Frontend-Project-LOCALFLOW-AI-STUDIO/releases/tag/v1.0.0)
+  with verified QA/performance/privacy results.
+- Prepared GitHub Pages (base path, SPA fallback `404.html`, base-aware PWA and
+  service worker, `BrowserRouter basename`, GitHub Actions workflow
+  `.github/workflows/deploy-pages.yml`).
+- **Linux CI caught two real release blockers hidden by Windows:**
+  1. `.gitignore`'s `models/` pattern also ignored `src/features/models/`, so
+     `ModelsPage.tsx` and `ModelConsentDialog.tsx` were never committed —
+     scoped to `/models/` and committed both files (`4c9dce2`).
+  2. GitHub Pages had to be enabled with `build_type: workflow` before
+     `actions/configure-pages@v5` could succeed.
+- Deployment workflow run `52130586183` completed (`build` ✓, `deploy` ✓) at
+  https://aliahasan399.github.io/Frontend-Project-LOCALFLOW-AI-STUDIO/.
+  Release tag `v1.0.0` stays on `f7098a0`; `e23821a` and `4c9dce2` are
+  deployment-only follow-ups, documented in `docs/DEPLOYMENT.md`.
+
 ## Known limitations (carried forward)
 
 - Local inference is small-model inference; not a frontier-LLM experience.

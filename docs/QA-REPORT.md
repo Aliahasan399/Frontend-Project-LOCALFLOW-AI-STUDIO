@@ -291,6 +291,30 @@ code defects:
   beside every result, and `docs/SECURITY.md` states plainly that output is not
   fact-checked.
 
+## Live GitHub Pages verification (v1.0.0 deployment)
+
+Verified from a real visible Chrome session against
+`https://aliahasan399.github.io/Frontend-Project-LOCALFLOW-AI-STUDIO/`
+(workflow run `52130586183`, commit `4c9dce2`, dedicated disposable profile):
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Landing page | PASS | HTTP 200, title "LocalFlow AI Studio", base-aware manifest link |
+| Studio navigation | PASS | Enter the studio → `/app` dashboard rendered |
+| Document workspace | PASS | `/app/documents` Library rendered |
+| Nested-route hard refresh | PASS | `/app/models` served via `404.html` SPA fallback; Models screen rendered by `BrowserRouter basename` |
+| PWA manifest + icons | PASS | `id`, `start_url`, `scope` = `/Frontend-Project-LOCALFLOW-AI-STUDIO/`; icon HTTP 200 |
+| Service worker + caches | PASS | active scope = sub-path; `localflow-shell-v1` (4), `localflow-assets-v1` (36), `transformers-cache` (7) |
+| Privacy before consent | PASS | 0 model/CDN requests; external hosts: none |
+| Consent + live inference | PASS | 0 → 18 requests to `huggingface.co` / its CDN / `cdn.jsdelivr.net`; produced a 117-character rewrite |
+| Offline reload + inference | PASS | with network cut, nested `/app` reload rendered and a 208-character offline AI rewrite completed from the Cache API |
+| Console / page errors | PASS (with caveat) | 0 `pageerror`, 0 failed asset requests; 4 Chromium 404-status console notices from GitHub Pages' `404.html` SPA-fallback navigations (expected, not JS errors) |
+
+The initial Linux CI run also surfaced two real publication defects invisible on
+Windows: `.gitignore`'s `models/` pattern had excluded `src/features/models/`
+from Git, and GitHub Pages needed explicit `build_type: workflow` enablement.
+Both were fixed before the successful deployment.
+
 ## Why these results are trustworthy
 
 - Every check writes its PASS/FAIL and detail line to `benchmarks/qa-manual.json`

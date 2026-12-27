@@ -59,8 +59,11 @@ repository, not intended.
 - [x] SPA deep-link fallback documented for every target host
 - [x] GitHub Pages sub-path instructions (`--base` + `404.html`)
 - [x] No COOP/COEP requirement (single-threaded WASM decision)
-- [ ] **NOT DONE — requires explicit authorization:** pushing to GitHub,
-      creating a release/tag, or deploying anywhere public.
+- [x] **Published with explicit owner authorization:** pushed `main` to
+      `Aliahasan399/Frontend-Project-LOCALFLOW-AI-STUDIO`, created annotated
+      tag + release [`v1.0.0`](https://github.com/Aliahasan399/Frontend-Project-LOCALFLOW-AI-STUDIO/releases/tag/v1.0.0),
+      and deployed to GitHub Pages (workflow run `52130586183` ✓):
+      https://aliahasan399.github.io/Frontend-Project-LOCALFLOW-AI-STUDIO/
 
 ## Known limitations (disclosed in README + docs)
 
